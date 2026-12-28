@@ -1,7 +1,7 @@
 const HeaderRoutes = [
   {
-    name: "Career",
-    routeName: "/career",
+    name: "Projects",
+    routeName: "/projects",
   },
   {
     name: "Skills",

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Project Detail Mockup</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #09090B;
+    color: #FAFAFA;
+    font-family: -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
+  }
+  .container { max-width: 960px; margin: 0 auto; padding: 40px 20px 80px; }
+
+  .hero {
+    aspect-ratio: 16/8;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 36px;
+    border: 1px solid #27272A;
+  }
+  .hero .ph {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 50%, #0D9488 100%);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,.6); font-size: 14px;
+  }
+
+  .meta { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+  .badge {
+    font-size: 11px; font-weight: 700; letter-spacing: .08em;
+    color: #FACC15; border: 1px solid #FACC15;
+    padding: 3px 10px; border-radius: 999px; text-transform: uppercase;
+  }
+  .period { color: #71717A; font-size: 13px; }
+
+  h1 { font-size: 36px; margin-bottom: 20px; line-height: 1.25; }
+  @media (max-width: 640px) { h1 { font-size: 26px; } }
+
+  .lead { font-size: 17px; color: #D4D4D8; line-height: 1.7; margin-bottom: 28px; }
+
+  .section { margin-bottom: 36px; }
+  .section h2 {
+    font-size: 13px; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; color: #71717A; margin-bottom: 14px;
+  }
+  .section p { color: #A1A1AA; font-size: 15px; line-height: 1.75; }
+  .section p + p { margin-top: 12px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-size: 12px; color: #A1A1AA;
+    background: #18181B; border: 1px solid #2DD4BF;
+    border-radius: 8px; padding: 5px 12px;
+  }
+
+  .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .gallery .shot {
+    aspect-ratio: 16/10; border-radius: 12px;
+    border: 1px solid #27272A; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    color: #52525B; font-size: 13px;
+  }
+  .shot:nth-child(1){ background: linear-gradient(135deg,#1e293b,#0f172a); }
+  .shot:nth-child(2){ background: linear-gradient(135deg,#3b0764,#1e1b4b); }
+  .shot:nth-child(3){ background: linear-gradient(135deg,#052e16,#14532d); }
+  .shot:nth-child(4){ background: linear-gradient(135deg,#431407,#7c2d12); }
+  @media (max-width: 640px) { .gallery { grid-template-columns: 1fr; } }
+
+  .links { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 20px; border-radius: 10px;
+    font-size: 14px; font-weight: 600; text-decoration: none;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: #4F46E5; color: #fff; }
+  .btn-primary:hover { box-shadow: 0 8px 24px rgba(79,70,229,.4); }
+  .btn-ghost { background: transparent; color: #A1A1AA; border: 1px solid #27272A; }
+  .btn-ghost:hover { color: #FAFAFA; border-color: #3f3f46; }
+
+  .divider { height: 1px; background: #27272A; margin: 40px 0; }
+
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .5s ease, transform .5s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero reveal"><div class="ph">[ 히어로 이미지 / 스크린샷 ]</div></div>
+
+  <div class="meta reveal">
+    <span class="badge">Featured</span>
+    <span class="period">2025.03 — 2025.08 · 개인 프로젝트</span>
+  </div>
+
+  <h1 class="reveal">프로젝트 제목이 들어갑니다</h1>
+  <p class="lead reveal">이 프로젝트가 해결한 문제와 핵심 가치를 두세 문장으로 요약합니다. 방문자가 5초 안에 "이게 뭔지" 알 수 있게.</p>
+
+  <div class="section reveal">
+    <h2>Overview</h2>
+    <p>프로젝트의 배경과 목표를 설명합니다. 어떤 문제를 발견했고, 왜 이 기술 스택을 선택했는지 기술적 의사결정도 함께 적으면 좋습니다.</p>
+    <p>구체적인 수치(사용자 수, 처리량, 성능 개선 등)가 있다면 반드시 넣으세요. "인증 처리 속도를 40% 개선" 같은 문장이 신뢰도를 크게 올립니다.</p>
+  </div>
+
+  <div class="section reveal">
+    <h2>Tech Stack</h2>
+    <div class="chips">
+      <span class="chip">React</span><span class="chip">TypeScript</span>
+      <span class="chip">Firebase</span><span class="chip">Redux Toolkit</span>
+      <span class="chip">Emotion</span>
+    </div>
+  </div>
+
+  <div class="section reveal">
+    <h2>Screenshots</h2>
+    <div class="gallery">
+      <div class="shot">[ 스크린샷 1 ]</div>
+      <div class="shot">[ 스크린샷 2 ]</div>
+      <div class="shot">[ 스크린샷 3 ]</div>
+      <div class="shot">[ 스크린샷 4 ]</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="links reveal">
+    <a class="btn btn-primary" href="#">Live Demo →</a>
+    <a class="btn btn-ghost" href="#">GitHub ↗</a>
+  </div>
+</div>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

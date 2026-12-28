@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 
-import { Career, Contact, Detail, Home, Skills } from "./routes";
+import { Contact, Detail, Home, Projects, Skills } from "./routes";
 import { useAppSelector } from "./hooks/useRedux";
 import { PageNotFound, ScrollToTop } from "./components";
 import MainLayout from "./MainLayout";
@@ -16,9 +16,9 @@ function Screens() {
       <Routes>
         <Route element={<MainLayout />}>
           <Route index element={<Home />} />
-          <Route path="/career" element={<Career />} />
+          <Route path="/projects" element={<Projects />} />
           <Route
-            path={`/career/detail/${state.routeName}`}
+            path={`/projects/detail/${state.routeName}`}
             element={<Detail />}
           />
           <Route path="/skills" element={<Skills />} />
