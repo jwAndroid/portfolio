@@ -40,6 +40,33 @@ const Inner = styled.div`
   margin: 0 auto;
 `;
 
+const TopRow = styled.div(({ theme }) => ({
+  display: "flex",
+  justifyContent: "space-between",
+  alignItems: "center",
+  fontSize: 13,
+  color: theme.color.textSecondary,
+  paddingBottom: 28,
+  marginBottom: 32,
+  borderBottom: `1px solid ${theme.color.border}`,
+
+  [mobile]: {
+    flexDirection: "column",
+    alignItems: "flex-start",
+    gap: 8,
+  },
+}));
+
+const StatusDot = styled.span`
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  margin-right: 6px;
+  box-shadow: 0 0 8px #22c55e;
+`;
+
 const Sub = styled.p`
   color: ${({ theme }) => theme.color.textSecondary};
   font-size: 15px;
@@ -128,6 +155,15 @@ function Footer() {
   return (
     <Root>
       <Inner>
+        <TopRow>
+          <span>
+            <StatusDot />
+            Available for work
+          </span>
+
+          <span>Seoul, KR — {new Date().getFullYear()}</span>
+        </TopRow>
+
         <Mark fontSize={56}>JW</Mark>
 
         <Sub>Software Developer &amp; Builder</Sub>

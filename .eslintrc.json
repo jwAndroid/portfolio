@@ -48,6 +48,7 @@
     "react/require-default-props": "off",
     "function-paren-newline": "off",
     "no-confusing-arrow": "off",
-    "react/jsx-one-expression-per-line": "off"
+    "react/jsx-one-expression-per-line": "off",
+    "no-template-curly-in-string": "off"
   }
 }

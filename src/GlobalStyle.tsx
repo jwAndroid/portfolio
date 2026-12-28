@@ -1,4 +1,10 @@
-import { css, Global, Theme } from "@emotion/react";
+import { css, Global, keyframes, Theme } from "@emotion/react";
+
+const drift = keyframes({
+  "0%": { transform: "translate(0, 0) scale(1)" },
+  "50%": { transform: "translate(4%, -4%) scale(1.08)" },
+  "100%": { transform: "translate(-4%, 4%) scale(0.97)" },
+});
 
 const styles = (theme: Theme) => css`
   *,
@@ -11,6 +17,33 @@ const styles = (theme: Theme) => css`
     margin: 0;
     background: ${theme.color.surface};
     color: ${theme.color.text};
+    overflow-x: hidden;
+  }
+
+  /* surface 배경 위에 얹는 은은한 그라데이션 틴트 */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: -10%;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        circle at 15% 10%,
+        color-mix(in srgb, ${theme.color.primary} 10%, transparent),
+        transparent 45%
+      ),
+      radial-gradient(
+        circle at 85% 20%,
+        color-mix(in srgb, ${theme.color.chip} 8%, transparent),
+        transparent 42%
+      ),
+      radial-gradient(
+        circle at 75% 90%,
+        color-mix(in srgb, ${theme.color.primary} 7%, transparent),
+        transparent 40%
+      );
+    animation: ${drift} 28s ease-in-out infinite alternate;
   }
 
   a {

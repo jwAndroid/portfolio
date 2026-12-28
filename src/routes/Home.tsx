@@ -2,9 +2,7 @@ import { memo } from "react";
 import { Helmet } from "react-helmet-async";
 import { useTheme } from "@emotion/react";
 
-import { ProfileCard } from "../components";
-import Foreground from "../components/Foreground";
-import LogoMarquee from "../components/LogoMarquee";
+import { LogoMarquee, HomeEditorial } from "../components";
 import { react, reactNative, vercel, android, ios } from "../assets/svgs";
 
 function Home() {
@@ -14,9 +12,7 @@ function Home() {
     <>
       <Helmet title="JW | Application Developer" />
 
-      <Foreground />
-
-      <ProfileCard />
+      <HomeEditorial />
 
       <LogoMarquee
         rows={[

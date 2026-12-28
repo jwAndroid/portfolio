@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Home — E안 에디토리얼</title>
+<style>
+  :root {
+    --bg: #09090b; --surface: #18181b; --surface-2: #1f1f23;
+    --border: #27272a; --text: #fafafa; --text-2: #a1a1aa; --text-3: #71717a;
+    --primary: #4f46e5; --chip: #2dd4bf;
+  }
+  html.light {
+    --bg: #fff; --surface: #f8fafc; --surface-2: #eef2f7;
+    --border: #e4e4e7; --text: #18181b; --text-2: #52525b; --text-3: #a1a1aa;
+    --chip: #0d9488;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
+    transition: background .3s, color .3s;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* 오로라 배경 */
+  .aurora { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  .aurora::before, .aurora::after {
+    content: ""; position: absolute; border-radius: 50%;
+    filter: blur(90px); opacity: .45;
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+  .aurora::before {
+    width: 55vw; height: 55vw; top: -20%; left: -10%;
+    background: radial-gradient(circle, rgba(79,70,229,.5), transparent 65%);
+  }
+  .aurora::after {
+    width: 45vw; height: 45vw; bottom: -15%; right: -5%;
+    background: radial-gradient(circle, rgba(45,212,191,.35), transparent 65%);
+    animation-delay: -9s;
+  }
+  .aurora .b3 {
+    position: absolute; width: 35vw; height: 35vw; top: 35%; left: 55%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(244,114,182,.3), transparent 65%);
+    filter: blur(90px); opacity: .45;
+    animation: drift 22s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes drift {
+    0% { transform: translate(0,0) scale(1); }
+    50% { transform: translate(8%,-6%) scale(1.15); }
+    100% { transform: translate(-6%,8%) scale(.95); }
+  }
+  .grid-overlay {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 30%, transparent 75%);
+  }
+  html.light .grid-overlay {
+    background-image:
+      linear-gradient(rgba(0,0,0,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,.035) 1px, transparent 1px);
+  }
+
+  .theme-btn {
+    position: fixed; top: 16px; right: 16px; z-index: 50;
+    border: 1px solid var(--border);
+    background: color-mix(in srgb, var(--surface) 80%, transparent);
+    backdrop-filter: blur(12px);
+    color: var(--text); border-radius: 999px; padding: 8px 16px;
+    font-size: 13px; cursor: pointer;
+  }
+
+  /* ================= E: 에디토리얼 ================= */
+  .e-wrap {
+    position: relative; z-index: 1;
+    max-width: 1140px; margin: 0 auto; padding: 80px 32px 0;
+    display: flex; flex-direction: column;
+  }
+  .e-top {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; color: var(--text-3);
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--border);
+  }
+  .e-top .dot {
+    display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+    background: #22c55e; margin-right: 6px;
+    box-shadow: 0 0 8px #22c55e;
+  }
+  .e-hero { padding: 120px 0 80px; }
+  .e-kicker {
+    font-size: 13px; font-weight: 700; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--chip); margin-bottom: 28px;
+  }
+  .e-title {
+    font-size: clamp(56px, 10vw, 130px); font-weight: 800;
+    letter-spacing: -.04em; line-height: .95;
+  }
+  .e-title .outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--text-3);
+  }
+  .e-title .grad {
+    background: linear-gradient(90deg, var(--primary), var(--chip));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .e-meta {
+    display: flex; gap: 48px; margin-top: 56px; flex-wrap: wrap;
+  }
+  .e-meta div .k {
+    font-size: 11px; letter-spacing: .15em;
+    text-transform: uppercase; color: var(--text-3);
+  }
+  .e-meta div .v { font-size: 20px; font-weight: 700; margin-top: 6px; }
+  .e-rule {
+    height: 1px;
+    background: linear-gradient(90deg, var(--border), transparent);
+    margin: 40px 0;
+  }
+  .e-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; padding-bottom: 100px; }
+  .e-cols h2 {
+    font-size: 13px; letter-spacing: .15em;
+    text-transform: uppercase; color: var(--text-3); margin-bottom: 20px;
+  }
+  .e-cols p { font-size: 16px; line-height: 1.9; color: var(--text-2); }
+  .e-list { list-style: none; }
+  .e-list li {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 0; border-bottom: 1px solid var(--border);
+    font-size: 15px; font-weight: 600;
+    transition: color .2s, padding-left .2s;
+  }
+  .e-list li span:last-child { font-size: 12px; color: var(--text-3); font-weight: 400; }
+  .e-list li:hover { color: var(--primary); padding-left: 8px; }
+
+  .e-section-num {
+    font-size: 11px; font-weight: 700; letter-spacing: .15em;
+    color: var(--chip); margin-bottom: 8px;
+  }
+  .e-cols h2 {
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  .e-now-item {
+    display: flex; gap: 14px; padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px; line-height: 1.6;
+  }
+  .e-now-item:last-child { border-bottom: 0; }
+  .e-now-item .tag {
+    flex-shrink: 0; width: 76px; font-size: 11px; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase;
+    color: var(--chip); padding-top: 3px;
+  }
+  .e-now-item .desc { color: var(--text-2); }
+  .e-now-item .desc b { color: var(--text); font-weight: 600; }
+
+  .e-exp-item { padding: 16px 0; border-bottom: 1px solid var(--border); }
+  .e-exp-item:last-child { border-bottom: 0; }
+  .e-exp-item .period {
+    font-size: 12px; color: var(--chip); font-weight: 600;
+    letter-spacing: .05em; margin-bottom: 4px;
+  }
+  .e-exp-item .role { font-size: 15px; font-weight: 700; }
+  .e-exp-item .co { font-size: 13px; color: var(--text-3); margin-top: 2px; }
+
+
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 26px; border-radius: 12px; font-size: 14px; font-weight: 600;
+    transition: transform .2s, box-shadow .2s; cursor: pointer; border: 0;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-p {
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.28);
+    background: color-mix(in srgb, var(--primary) 30%, transparent);
+    backdrop-filter: blur(16px) saturate(160%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 8px 28px rgba(79,70,229,.28);
+  }
+
+  @media (max-width: 800px) {
+    .e-cols { grid-template-columns: 1fr; gap: 40px; }
+    .e-title { font-size: 52px; }
+    .e-hero { padding: 80px 0 60px; }
+    .e-wrap { padding: 60px 20px 0; }
+  }
+</style>
+</head>
+<body>
+
+<button class="theme-btn" onclick="document.documentElement.classList.toggle('light')">◐</button>
+
+<div class="aurora"><div class="b3"></div></div>
+<div class="grid-overlay"></div>
+
+<main class="e-wrap">
+  <div class="e-top">
+    <span><span class="dot"></span>Available for work</span>
+    <span>Seoul, KR — 2026</span>
+  </div>
+
+  <div class="e-hero">
+    <div class="e-kicker">Frontend Engineer</div>
+    <h1 class="e-title">CHAE<br/><span class="outline">JIWOONG</span><br/><span class="grad">DEVELOPER</span></h1>
+    <div class="e-meta">
+      <div><div class="k">Focus</div><div class="v">Web · Mobile</div></div>
+      <div><div class="k">Stack</div><div class="v">React / TS</div></div>
+      <div><div class="k">Experience</div><div class="v">5+ years</div></div>
+    </div>
+  </div>
+
+  <div class="e-rule"></div>
+
+  <div class="e-cols">
+    <div>
+      <div class="e-section-num">01</div>
+      <h2>About</h2>
+      <p>사용자가 느끼는 작은 불편까지 코드로 풀어내는 걸 좋아합니다. 단단한 구조와 섬세한 인터랙션으로 오래 쓰이는 화면을 만듭니다.</p>
+      <div style="margin-top:32px;">
+        <a class="btn btn-p" href="#">프로젝트 둘러보기 →</a>
+      </div>
+    </div>
+    <div>
+      <div class="e-section-num">02</div>
+      <h2>Selected Work</h2>
+      <ul class="e-list">
+        <li><span>Mobile Commerce App</span><span>React Native</span></li>
+        <li><span>Admin Dashboard</span><span>Next.js</span></li>
+        <li><span>Real-time Chat</span><span>Firebase</span></li>
+        <li><span>Design System</span><span>TypeScript</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="e-rule"></div>
+
+  <div class="e-cols">
+    <div>
+      <div class="e-section-num">03</div>
+      <h2>Now</h2>
+      <div style="margin-top:8px;">
+        <div class="e-now-item">
+          <span class="tag">Working</span>
+          <span class="desc"><b>핀테크 대시보드</b> — 데이터 시각화 모듈 개발 중</span>
+        </div>
+        <div class="e-now-item">
+          <span class="tag">Learning</span>
+          <span class="desc"><b>WebGL / Three.js</b> — 인터랙티브 경험을 위한 shader 공부</span>
+        </div>
+        <div class="e-now-item">
+          <span class="tag">Open</span>
+          <span class="desc">프리랜스 · 협업 문의 <b>항상 환영</b></span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="e-section-num">04</div>
+      <h2>Experience</h2>
+      <div style="margin-top:8px;">
+        <div class="e-exp-item">
+          <div class="period">2023 — 현재</div>
+          <div class="role">Frontend Developer</div>
+          <div class="co">OO Company · 사내 웹/모바일 서비스</div>
+        </div>
+        <div class="e-exp-item">
+          <div class="period">2021 — 2023</div>
+          <div class="role">Frontend Developer</div>
+          <div class="co">XX Studio · 클라이언트 프로젝트 다수</div>
+        </div>
+        <div class="e-exp-item">
+          <div class="period">2019 — 2021</div>
+          <div class="role">Web Developer</div>
+          <div class="co">프리랜서 · 쇼핑몰/랜딩 제작</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+</body>
+</html>
