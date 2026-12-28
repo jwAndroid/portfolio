@@ -1,102 +1,157 @@
 import { memo } from "react";
 import { useNavigate } from "react-router-dom";
+import { css } from "@emotion/react";
+import type { Theme } from "@emotion/react";
 import styled from "@emotion/styled";
 import { FaGithub } from "react-icons/fa";
 import { MdMail } from "react-icons/md";
 
 import Mark from "./Mark";
 
-const about =
-  "Software Developer & Builder\nBuilding applications and services. \n\nBroad Experience.\nFrom Ideas to Execution.";
-
-const Container = styled.div(({ theme }) => ({
-  display: "flex",
-  flexDirection: "column",
-  alignItems: "flex-start",
-  padding: "30px 30px 30px 30px",
-  backgroundColor: theme.color.surface,
-
-  "@media screen and (max-width: 640px)": {
-    padding: 30,
-  },
-}));
-
-interface IStyledText {
-  marginTop?: number;
-  isCursor?: boolean;
-  fontSize?: number;
+/* ---------- types ---------- */
+interface FooterLinkItem {
+  label: string;
+  href: string;
+  external?: boolean;
 }
-const StyledText = styled.p<IStyledText>(
-  ({ marginTop = 0, isCursor = false, fontSize }) => ({
-    fontSize,
-    whiteSpace: "pre-wrap",
-    marginTop,
-    cursor: isCursor ? "pointer" : undefined,
 
-    "@media screen and (max-width: 640px)": {
-      fontSize: "13px",
-    },
-  }),
-);
+const pageLinks: FooterLinkItem[] = [
+  { label: "Projects", href: "/projects" },
+  { label: "Skills", href: "/skills" },
+  { label: "Contact", href: "/contact" },
+];
 
-interface IStyledDivider {
-  marginTop?: number;
+/* ---------- styles ---------- */
+const mobile = "@media (max-width: 640px)";
+
+const Root = styled.footer`
+  background: ${({ theme }) => theme.color.surface};
+  border-top: 1px solid ${({ theme }) => theme.color.border};
+  color: ${({ theme }) => theme.color.text};
+  padding: 56px 32px;
+
+  ${mobile} {
+    padding: 40px 20px;
+  }
+`;
+
+const Inner = styled.div`
+  max-width: 1140px;
+  margin: 0 auto;
+`;
+
+const Sub = styled.p`
+  color: ${({ theme }) => theme.color.textSecondary};
+  font-size: 15px;
+  margin-bottom: 24px;
+`;
+
+const Row = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  border-top: 1px solid ${({ theme }) => theme.color.border};
+  padding-top: 28px;
+
+  ${mobile} {
+    gap: 20px;
+  }
+`;
+
+const rowLinkStyles = ({ theme }: { theme: Theme }) => css`
+  font-size: 14px;
+  color: ${theme.color.text};
+  transition: color 0.2s;
+
+  &:hover {
+    color: ${theme.color.chip};
+  }
+`;
+
+const RowLink = styled.a`
+  ${rowLinkStyles}
+`;
+
+const Copy = styled.div`
+  margin-top: 48px;
+  font-size: 12px;
+  color: ${({ theme }) => theme.color.textSecondary};
+`;
+
+/* ---------- components ---------- */
+function FooterNavLink({ label, href, external }: FooterLinkItem) {
+  const navigate = useNavigate();
+
+  if (external) {
+    return (
+      <RowLink href={href} target="_blank" rel="noreferrer">
+        {label}
+      </RowLink>
+    );
+  }
+
+  if (href.startsWith("/")) {
+    return (
+      <RowLink
+        href={href}
+        onClick={(e) => {
+          e.preventDefault();
+          navigate(href);
+        }}
+      >
+        {label}
+      </RowLink>
+    );
+  }
+
+  return <RowLink href={href}>{label}</RowLink>;
 }
-const StyledDivider = styled.div<IStyledDivider>(({ theme, marginTop }) => ({
-  width: "100%",
-  height: "0.1px",
-  background: theme.color.divider,
-  opacity: 0.2,
-  marginTop,
-
-  "@media screen and (max-width: 640px)": {
-    display: "none",
-  },
-}));
 
 const MailIcon = styled(MdMail)(({ theme }) => ({
   color: theme.color.text,
-  fontSize: 24,
+  fontSize: 28,
   marginLeft: 14,
   cursor: "grabbing",
+  marginBottom: 24,
 }));
 
 const GithubIcon = styled(FaGithub)(({ theme }) => ({
   color: theme.color.text,
-  fontSize: 24,
+  fontSize: 28,
   cursor: "grabbing",
+  marginBottom: 24,
 }));
 
-const ActionContainer = styled.div({
-  display: "flex",
-  marginTop: 24,
-  flexDirection: "row",
-});
-
 function Footer() {
-  const nav = useNavigate();
+  const navigate = useNavigate();
 
   return (
-    <Container>
-      <Mark fontSize={20}>JW</Mark>
+    <Root>
+      <Inner>
+        <Mark fontSize={56}>JW</Mark>
 
-      <StyledText marginTop={8}>{about}</StyledText>
+        <Sub>Software Developer &amp; Builder</Sub>
 
-      <ActionContainer>
-        <a target="_blank" rel="noreferrer" href="https://github.com/jwAndroid">
+        <a href="https://github.com/jwAndroid" target="_blank" rel="noreferrer">
           <GithubIcon />
         </a>
 
-        <MailIcon
-          onClick={() => {
-            nav("/contact");
-          }}
-        />
-      </ActionContainer>
+        <MailIcon onClick={() => navigate("/contact")} />
 
-      <StyledDivider marginTop={30} />
-      <StyledText marginTop={30}>© 2026 JW</StyledText>
-    </Container>
+        <Row>
+          {pageLinks.map((link) => (
+            <FooterNavLink
+              key={link.label}
+              label={link.label}
+              href={link.href}
+              external={link.external}
+            />
+          ))}
+        </Row>
+
+        <Copy>© {new Date().getFullYear()} JW. All rights reserved.</Copy>
+      </Inner>
+    </Root>
   );
 }
 

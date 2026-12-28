@@ -23,6 +23,9 @@ const HeaderContainer = styled.header<{ isVisible: boolean }>(
     top: 0,
     zIndex: 1000,
     background: theme.color.surface,
+    borderBottomColor: theme.color.border,
+    borderBottomWidth: "1px",
+    borderBottomStyle: "solid",
 
     transform: isVisible ? "translateY(0)" : "translateY(-100%)",
     transition: "transform 0.3s ease",
@@ -41,7 +44,6 @@ const NavigationItem = styled(Link)(({ theme }) => ({
   color: theme.color.text,
   padding: "0 10px",
   cursor: "pointer",
-  // fontWeight: 600,
   textDecoration: "none",
 
   "&:hover": {

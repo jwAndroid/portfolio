@@ -1,13 +1,13 @@
 import { memo } from "react";
 import { Helmet } from "react-helmet-async";
 
-import { SkillCard } from "../components";
+import { SkillList } from "../components";
 
 function Skills() {
   return (
     <>
       <Helmet title="Skills" />
-      <SkillCard />
+      <SkillList />
     </>
   );
 }

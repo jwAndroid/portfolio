@@ -20,8 +20,10 @@
   "plugins": ["react", "@typescript-eslint"],
   "rules": {
     "no-unused-vars": "off",
-    "@typescript-eslint/no-unused-vars": ["error"],
-    // "@typescript-eslint/no-unused-vars": "off",
+    "@typescript-eslint/no-unused-vars": [
+      "error",
+      { "argsIgnorePattern": "^_" }
+    ],
     "react/jsx-filename-extension": [1, { "extensions": [".ts", "tsx"] }],
     "react/jsx-no-undef": "off",
     "no-undef": "off",
@@ -44,6 +46,8 @@
     "no-console": "off",
     "quotes": "off",
     "react/require-default-props": "off",
-    "function-paren-newline": "off"
+    "function-paren-newline": "off",
+    "no-confusing-arrow": "off",
+    "react/jsx-one-expression-per-line": "off"
   }
 }
