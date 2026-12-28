@@ -284,7 +284,7 @@ export default function GlassProfileCard({
 }: GlassProfileCardProps) {
   const theme = useTheme();
 
-  const image = theme.image.profile_me;
+  const image = theme.image.app_store;
 
   return (
     <Section>

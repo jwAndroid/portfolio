@@ -15,6 +15,7 @@ function Home() {
       <Helmet title="JW | Application Developer" />
 
       <Foreground />
+
       <ProfileCard />
 
       <LogoMarquee

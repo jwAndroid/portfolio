@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Skills Mockup — Glow Grid</title>
+<style>
+  :root {
+    --bg: #09090b;
+    --surface: #18181b;
+    --surface-2: #1f1f23;
+    --border: #27272a;
+    --text: #fafafa;
+    --text-2: #a1a1aa;
+    --text-3: #71717a;
+    --primary: #4f46e5;
+    --chip: #2dd4bf;
+    --bar-track: #27272a;
+  }
+
+  html.light {
+    --bg: #ffffff;
+    --surface: #f8fafc;
+    --surface-2: #eef2f7;
+    --border: #e4e4e7;
+    --text: #18181b;
+    --text-2: #52525b;
+    --text-3: #a1a1aa;
+    --chip: #0d9488;
+    --bar-track: #e4e4e7;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
+    transition: background .3s, color .3s;
+  }
+
+  .container { max-width: 1140px; margin: 0 auto; padding: 60px 20px 100px; }
+
+  .header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 48px; }
+  .header h1 { font-size: 32px; }
+  .header p { color: var(--text-2); font-size: 15px; margin-top: 8px; }
+
+  .theme-toggle {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 8px 18px;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .theme-toggle:hover { border-color: var(--primary); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr 1fr; gap: 14px; } }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px 20px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    overflow: hidden;
+    transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s, border-color .3s;
+  }
+
+  /* 각 카드의 글로우 색상은 --glow 로 주입 (Firebase shadowColor 필드 활용) */
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(120% 80% at 50% 0%, var(--glow, transparent), transparent 70%);
+    opacity: 0;
+    transition: opacity .35s;
+    pointer-events: none;
+  }
+  .card:hover {
+    transform: translateY(-6px) scale(1.02);
+    border-color: var(--glow-border, var(--border));
+    box-shadow: 0 16px 40px -8px var(--glow, rgba(0,0,0,.4));
+  }
+  .card:hover::before { opacity: .14; }
+
+  .logo {
+    width: 64px; height: 64px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,.25));
+    transition: transform .3s;
+  }
+  .card:hover .logo { transform: scale(1.12) rotate(-4deg); }
+
+  .name { font-size: 15px; font-weight: 600; text-align: center; }
+
+  .dots { display: flex; gap: 6px; }
+  .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--bar-track);
+    transition: background .3s, transform .3s;
+  }
+  .card:hover .dot.on { transform: scale(1.25); }
+  .dot.on { background: var(--chip); }
+
+  .meta {
+    font-size: 11px;
+    color: var(--text-3);
+    letter-spacing: .04em;
+  }
+
+  .note {
+    margin-top: 56px;
+    padding: 20px 24px;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    color: var(--text-3);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div>
+      <h1>Skills</h1>
+      <p>지금까지 사용해온 기술들과 숙련도</p>
+    </div>
+    <button class="theme-toggle" onclick="document.documentElement.classList.toggle('light')">◐ 테마 전환</button>
+  </div>
+
+  <div class="grid">
+    <!-- 카드마다 --glow / --glow-border 로 기술별 포인트 컬러 지정 (기존 shadowColor 필드 재활용) -->
+    <a class="card" href="#" style="--glow:#61dafb;--glow-border:#61dafb88">
+      <div class="logo">⚛️</div>
+      <div class="name">React</div>
+      <div class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot"></i></div>
+      <div class="meta">4년+</div>
+    </a>
+    <a class="card" href="#" style="--glow:#3178c6;--glow-border:#3178c688">
+      <div class="logo">🔷</div>
+      <div class="name">TypeScript</div>
+      <div class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot"></i></div>
+      <div class="meta">3년+</div>
+    </a>
+    <a class="card" href="#" style="--glow:#000000;--glow-border:#00000055">
+      <div class="logo">▲</div>
+      <div class="name">Next.js</div>
+      <div class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot"></i><i class="dot"></i></div>
+      <div class="meta">1년+</div>
+    </a>
+    <a class="card" href="#" style="--glow:#f7df1e;--glow-border:#f7df1e88">
+      <div class="logo">🟨</div>
+      <div class="name">JavaScript</div>
+      <div class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot"></i></div>
+      <div class="meta">4년+</div>
+    </a>
+    <a class="card" href="#" style="--glow:#ff9900;--glow-border:#ff990088">
+      <div class="logo">🔥</div>
+      <div class="name">Firebase</div>
+      <div class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot"></i><i class="dot"></i></div>
+      <div class="meta">2년+</div>
+    </a>
+    <a class="card" href="#" style="--glow:#68a063;--glow-border:#68a06388">
+      <div class="logo">🟢</div>
+      <div class="name">Node.js</div>
+      <div class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot"></i><i class="dot"></i></div>
+      <div class="meta">2년+</div>
+    </a>
+    <a class="card" href="#" style="--glow:#764abc;--glow-border:#764abc88">
+      <div class="logo">🧰</div>
+      <div class="name">Redux</div>
+      <div class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot"></i></div>
+      <div class="meta">3년+</div>
+    </a>
+    <a class="card" href="#" style="--glow:#2496ed;--glow-border:#2496ed88">
+      <div class="logo">🐳</div>
+      <div class="name">Docker</div>
+      <div class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+      <div class="meta">6개월</div>
+    </a>
+    <a class="card" href="#" style="--glow:#f24e1e;--glow-border:#f24e1e88">
+      <div class="logo">🎨</div>
+      <div class="name">Figma</div>
+      <div class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot"></i><i class="dot"></i></div>
+      <div class="meta">2년+</div>
+    </a>
+    <a class="card" href="#" style="--glow:#f05032;--glow-border:#f0503288">
+      <div class="logo">🌿</div>
+      <div class="name">Git</div>
+      <div class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot"></i></div>
+      <div class="meta">4년+</div>
+    </a>
+    <a class="card" href="#" style="--glow:#0db7ed;--glow-border:#0db7ed88">
+      <div class="logo">☁️</div>
+      <div class="name">AWS</div>
+      <div class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+      <div class="meta">1년+</div>
+    </a>
+    <a class="card" href="#" style="--glow:#c21325;--glow-border:#c2132588">
+      <div class="logo">🧪</div>
+      <div class="name">Jest</div>
+      <div class="dots"><i class="dot on"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+      <div class="meta">학습 중</div>
+    </a>
+  </div>
+
+  <div class="note">
+    💡 현재 디자인의 자연스러운 발전형입니다. 핵심은 <b>호버 시 기술별 브랜드 컬러 글로우</b> — Firebase의 기존 <code>shadowColor</code> 필드를 CSS 변수(<code>--glow</code>)로 그대로 활용할 수 있어 데이터 구조 변경 없이 구현 가능합니다. 하단 도트는 <code>proficiency</code>를 5단계로 환산해서 표시합니다. 다크/라이트 모두 테마 토큰 기반이라 자동 대응됩니다.
+  </div>
+</div>
+</body>
+</html>
