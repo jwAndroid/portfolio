@@ -1,3 +1,4 @@
+export { default as AboutResume } from "./AboutResume";
 export { default as Divider } from "./Divider";
 export { default as Footer } from "./Footer";
 export { default as Form } from "./Form";
