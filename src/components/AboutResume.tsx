@@ -11,14 +11,26 @@ const muted = (theme: Theme, ratio = 0.6) =>
   `color-mix(in srgb, ${theme.color.textSecondary} ${ratio * 100}%, transparent)`;
 
 const Wrap = styled.div`
-  max-width: 1100px;
+  max-width: 1140px;
   margin: 0 auto;
   padding: 80px 32px 100px;
 
   ${MOBILE} {
-    padding: 60px 20px 80px;
+    padding: 48px 20px 80px;
   }
 `;
+
+const PageTitle = styled.h1(({ theme }) => ({
+  margin: 0,
+  fontSize: 32,
+  color: theme.color.text,
+}));
+
+const PageSub = styled.p(({ theme }) => ({
+  color: theme.color.textSecondary,
+  fontSize: 15,
+  margin: "8px 0 48px",
+}));
 
 const Head = styled.div`
   display: flex;
@@ -905,6 +917,9 @@ function AboutResume() {
 
   return (
     <Wrap>
+      <PageTitle>About</PageTitle>
+      <PageSub>경력과 프로젝트를 정리한 이력서</PageSub>
+
       <Head>
         <Photo>
           <img src={image.profile} alt="프로필" />

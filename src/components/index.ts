@@ -15,4 +15,4 @@ export { default as ScrollToTop } from "./ScrollToTop";
 export { default as SelectedProjects } from "./SelectedProjects";
 export { default as SkillList } from "./SkillList";
 export { default as StyledButton } from "./StyledButton";
-export { default as LogoMarquee } from "./LogoMarquee";
+export { default as TechTicker } from "./TechTicker";

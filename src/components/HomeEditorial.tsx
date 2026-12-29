@@ -1,11 +1,10 @@
 import styled from "@emotion/styled";
-import { keyframes, useTheme } from "@emotion/react";
+import { keyframes } from "@emotion/react";
 import { memo } from "react";
 
 import SelectedProjects from "./SelectedProjects";
 import ResumeCard from "./ResumeCard";
-import LogoMarquee from "./LogoMarquee";
-import { react, reactNative, vercel, android, ios } from "../assets/svgs";
+import TechTicker from "./TechTicker";
 
 const MOBILE = "@media (max-width: 800px)";
 
@@ -45,20 +44,19 @@ const Wrap = styled.div`
 `;
 
 const Hero = styled.div`
-  padding: 120px 0 80px;
+  padding: 80px 0 80px;
 
   ${MOBILE} {
-    padding: 80px 0 60px;
+    padding: 48px 0 60px;
   }
 `;
 
 const Kicker = styled.div`
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: ${({ theme }) => theme.color.chip};
-  margin-bottom: 28px;
   opacity: 0;
   animation: ${fade} 0.6s ease 0.05s forwards;
 `;
@@ -117,18 +115,19 @@ const GradText = styled.span`
 const Rule = styled.div(({ theme }) => ({
   height: 1,
   background: `linear-gradient(90deg, ${theme.color.border}, transparent)`,
-  margin: "40px 0",
+  margin: "24px 0",
 }));
 
 const Columns = styled.div`
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 60px;
-  padding-bottom: 100px;
+  padding-bottom: 56px;
 
   ${MOBILE} {
     grid-template-columns: 1fr;
     gap: 40px;
+    padding-bottom: 32px;
   }
 `;
 
@@ -153,30 +152,6 @@ const AboutText = styled.p(({ theme }) => ({
   fontSize: 16,
   lineHeight: 1.9,
   color: theme.color.textSecondary,
-}));
-
-const CtaButton = styled.a(({ theme }) => ({
-  display: "inline-flex",
-  alignItems: "center",
-  gap: 8,
-  marginTop: 32,
-  padding: "13px 26px",
-  borderRadius: 12,
-  fontSize: 14,
-  fontWeight: 600,
-  color: "#fff",
-  textDecoration: "none",
-  border: "1px solid rgba(255,255,255,.28)",
-  background: `color-mix(in srgb, ${theme.color.primary} 30%, transparent)`,
-  backdropFilter: "blur(16px) saturate(160%)",
-  WebkitBackdropFilter: "blur(16px) saturate(160%)",
-  boxShadow:
-    "inset 0 1px 0 rgba(255,255,255,.3), 0 8px 28px rgba(79,70,229,.28)",
-  transition: "transform .2s, box-shadow .2s",
-
-  "&:hover": {
-    transform: "translateY(-2px)",
-  },
 }));
 
 const WorkList = styled.ul`
@@ -327,12 +302,10 @@ const experiences = [
 ];
 
 function HomeEditorial() {
-  const theme = useTheme();
-
   return (
     <Wrap>
       <Hero>
-        <Kicker>Frontend Engineer</Kicker>
+        <Kicker>PORTFOLIO</Kicker>
         <Title>
           <SolidLine>CHOI</SolidLine>
           <OutlineText>JIWOONG</OutlineText>
@@ -342,40 +315,20 @@ function HomeEditorial() {
 
       <ResumeCard />
 
-      <LogoMarquee
-        rows={[
-          {
-            id: "row-a",
-            logos: [
-              { src: react },
-              { src: reactNative },
-              { src: android },
-              { src: ios },
-            ],
-            speed: 30,
-          },
-          {
-            id: "row-b",
-            logos: [{ src: vercel }, { src: theme.image.app_store }],
-            speed: 30,
-            reverse: true,
-          },
-        ]}
-        ctaLabel="프로젝트 둘러보기"
-        ctaHref="/projects"
-      />
+      <TechTicker ctaLabel="" ctaHref="/projects" />
 
       <Rule />
 
       <Columns>
         <div>
           <SectionNum>01</SectionNum>
+
           <SectionTitle>About</SectionTitle>
+
           <AboutText>
             사용자가 느끼는 작은 불편까지 코드로 풀어내는 걸 좋아합니다. 단단한
             구조와 섬세한 인터랙션으로 오래 쓰이는 화면을 만듭니다.
           </AboutText>
-          <CtaButton href="/projects">프로젝트 둘러보기 →</CtaButton>
         </div>
         <div>
           <SectionNum>02</SectionNum>
@@ -406,6 +359,7 @@ function HomeEditorial() {
             ))}
           </div>
         </div>
+
         <div>
           <SectionNum>04</SectionNum>
           <SectionTitle>Experience</SectionTitle>

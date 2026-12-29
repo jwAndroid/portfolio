@@ -176,7 +176,11 @@ const dotSteps = [1, 2, 3, 4, 5];
 const Container = styled.div`
   max-width: 1140px;
   margin: 0 auto;
-  padding: 60px 20px 100px;
+  padding: 80px 32px 100px;
+
+  @media screen and (max-width: 800px) {
+    padding: 48px 20px 80px;
+  }
 `;
 
 const Header = styled.header`
@@ -187,6 +191,7 @@ const Header = styled.header`
 
   h1 {
     font-size: 32px;
+    margin: 0;
   }
   p {
     color: ${({ theme }) => theme.color.textSecondary};

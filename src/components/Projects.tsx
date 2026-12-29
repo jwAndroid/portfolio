@@ -83,17 +83,22 @@ const mobile = "@media (max-width: 800px)";
 const Container = styled.div`
   max-width: 1140px;
   margin: 0 auto;
+  padding: 80px 32px 100px;
+
+  ${mobile} {
+    padding: 48px 20px 80px;
+  }
 `;
 
 const Title = styled.h1`
   font-size: 32px;
-  margin-bottom: 8px;
+  margin: 0;
 `;
 
 const Subtitle = styled.p`
   color: ${({ theme }) => theme.color.textSecondary};
-  margin-bottom: 40px;
   font-size: 15px;
+  margin: 8px 0 48px;
 `;
 
 // 등장 애니메이션은 transform, hover 이동은 translate 를 써서 서로 덮어쓰지 않게 합니다.

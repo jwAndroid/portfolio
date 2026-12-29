@@ -4,10 +4,10 @@ import { memo, useEffect, useRef, type MouseEvent } from "react";
 const MOBILE = "@media (max-width: 640px)";
 
 const Container = styled.div`
-  margin: -40px 0 12px;
+  margin: -16px 0 0;
 
   ${MOBILE} {
-    margin: -20px 0 8px;
+    margin: -20px 0 24px;
   }
 `;
 
@@ -225,9 +225,11 @@ function ResumeCard() {
         onMouseLeave={handleLeave}
       >
         <Glare />
+
         <Head>
           <div>
-            <Num>PROFILE / 001</Num>
+            <Num>ABOUT</Num>
+
             <Name>
               JIWOONG CHOI
               <br />
@@ -235,7 +237,7 @@ function ResumeCard() {
             </Name>
             <Role>Mobile / Frontend Developer — 5년차</Role>
           </div>
-          <OpenBadge>● Open to work</OpenBadge>
+          <OpenBadge>● Let’s work together</OpenBadge>
         </Head>
 
         <Body>
@@ -252,7 +254,6 @@ function ResumeCard() {
 
         <Foot>
           <span>React Native · TypeScript · Web3 · PG결제</span>
-          <a href="/about">Resume PDF ↓</a>
         </Foot>
       </Card>
     </Container>
