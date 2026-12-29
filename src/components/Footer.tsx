@@ -18,7 +18,7 @@ interface FooterLinkItem {
 const pageLinks: FooterLinkItem[] = [
   { label: "Projects", href: "/projects" },
   { label: "Skills", href: "/skills" },
-  { label: "Contact", href: "/contact" },
+  { label: "About", href: "/about" },
 ];
 
 /* ---------- styles ---------- */
@@ -172,7 +172,7 @@ function Footer() {
           <GithubIcon />
         </a>
 
-        <MailIcon onClick={() => navigate("/contact")} />
+        <MailIcon onClick={() => navigate("/about")} />
 
         <Row>
           {pageLinks.map((link) => (

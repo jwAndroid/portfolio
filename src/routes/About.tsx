@@ -3,13 +3,13 @@ import { Helmet } from "react-helmet-async";
 
 import { Form } from "../components";
 
-function Contact() {
+function About() {
   return (
     <>
-      <Helmet title="Contact" />
+      <Helmet title="About" />
       <Form />
     </>
   );
 }
 
-export default memo(Contact);
+export default memo(About);

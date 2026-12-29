@@ -12,8 +12,8 @@ const HeaderRoutes = [
     routeName: "/skills",
   },
   {
-    name: "Contact",
-    routeName: "/contact",
+    name: "About",
+    routeName: "/about",
   },
 ];
 
