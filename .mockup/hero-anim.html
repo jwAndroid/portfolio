@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>히어로 애니메이션 시안</title>
+<style>
+  :root {
+    --bg: #09090b; --surface: #18181b;
+    --border: #27272a; --text: #fafafa; --text-2: #a1a1aa; --text-3: #71717a;
+    --primary: #4f46e5; --chip: #2dd4bf;
+  }
+  html.light {
+    --bg: #fff; --surface: #f8fafc;
+    --border: #e4e4e7; --text: #18181b; --text-2: #52525b; --text-3: #a1a1aa;
+    --chip: #0d9488;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
+    transition: background .3s, color .3s;
+    min-height: 100vh;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  .aurora { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  .aurora::before {
+    content: ""; position: absolute; inset: -10%;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(79,70,229,.10), transparent 45%),
+      radial-gradient(circle at 85% 20%, rgba(45,212,191,.08), transparent 42%),
+      radial-gradient(circle at 75% 90%, rgba(79,70,229,.07), transparent 40%);
+    animation: drift 28s ease-in-out infinite alternate;
+  }
+  @keyframes drift {
+    0% { transform: translate(0,0) scale(1); }
+    50% { transform: translate(4%,-4%) scale(1.08); }
+    100% { transform: translate(-4%,4%) scale(.97); }
+  }
+
+  .theme-btn {
+    position: fixed; top: 16px; right: 16px; z-index: 50;
+    border: 1px solid var(--border);
+    background: color-mix(in srgb, var(--surface) 80%, transparent);
+    backdrop-filter: blur(12px);
+    color: var(--text); border-radius: 999px; padding: 8px 16px;
+    font-size: 13px; cursor: pointer;
+  }
+  .switcher { position: fixed; top: 16px; left: 16px; z-index: 50; display: flex; gap: 8px; }
+  .switcher a {
+    font-size: 12px; padding: 6px 14px; border-radius: 999px;
+    border: 1px solid var(--border); color: var(--text-2);
+    background: color-mix(in srgb, var(--surface) 80%, transparent);
+    backdrop-filter: blur(12px);
+  }
+  .switcher a.on { color: #fff; background: var(--primary); border-color: var(--primary); }
+
+  .stage { position: relative; z-index: 1; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 80px 20px; }
+  .inner { width: 100%; max-width: 1100px; }
+
+  .kicker { font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--chip); margin-bottom: 28px; }
+  .title { font-size: clamp(56px, 10vw, 130px); font-weight: 800; letter-spacing: -.04em; line-height: .95; }
+  .solid { display: block; }
+  .outline { display: block; color: transparent; -webkit-text-stroke: 1.5px var(--text-2); }
+  .grad {
+    display: block;
+    background: linear-gradient(90deg, var(--primary), var(--chip), var(--primary));
+    background-size: 200% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  .replay {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 50;
+    border: 1px solid var(--border); border-radius: 999px; padding: 9px 20px;
+    font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;
+    color: var(--text); background: color-mix(in srgb, var(--surface) 80%, transparent);
+    backdrop-filter: blur(12px);
+  }
+  .replay:hover { border-color: var(--chip); color: var(--chip); }
+
+  /* ============ A — 블러+상승 stagger ============ */
+  .a-line { opacity: 0; transform: translateY(60px); filter: blur(12px); animation: rise .9s cubic-bezier(.22,1,.36,1) forwards; }
+  .a-line:nth-child(2) { animation-delay: .12s; }
+  .a-line:nth-child(3) { animation-delay: .24s; }
+  .kicker.a-k { opacity: 0; animation: fade .6s ease .05s forwards; }
+  @keyframes rise { to { opacity: 1; transform: none; filter: blur(0); } }
+  @keyframes fade { to { opacity: 1; } }
+  /* DEVELOPER 그라데이션 무한 시프트 */
+  .a-grad { animation: gradShift 6s ease-in-out infinite alternate, rise .9s cubic-bezier(.22,1,.36,1) .24s forwards; opacity: 0; }
+  @keyframes gradShift { from { background-position: 0% 0; } to { background-position: 100% 0; } }
+
+  /* ============ B — 글자 단위 stagger ============ */
+  .b-word { display: inline-block; overflow: hidden; vertical-align: bottom; }
+  .b-word > span { display: block; }
+  .b-word > span > span {
+    display: inline-block;
+    transform: translateY(110%);
+    animation: charUp .8s cubic-bezier(.22,1,.36,1) forwards;
+  }
+  .b-word.o > span > span {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--text-2);
+  }
+  .b-word.g > span > span {
+    background: linear-gradient(90deg, var(--primary), var(--chip));
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+  }
+  @keyframes charUp { to { transform: translateY(0); } }
+  /* mask를 위해 .grad-line에 overflow hidden 필요 */
+  .grad-line { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+
+  /* ============ C — 마우스 패럴랙스 + 호흡 ============ */
+  .c-title { transition: transform .3s ease-out; transform-style: preserve-3d; }
+  .c-line { animation: breathe 5s ease-in-out infinite; }
+  .c-line:nth-child(2) { animation-delay: 1.2s; }
+  .c-line:nth-child(3) { animation-delay: 2.4s; }
+  @keyframes breathe {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .82; }
+  }
+  .c-grad {
+    background: linear-gradient(90deg, var(--primary), var(--chip), var(--primary));
+    background-size: 200% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: gradShift 8s ease-in-out infinite alternate;
+  }
+  .c-kicker { animation: fade 1s ease .3s both; }
+
+  /* ============ D — 클립 와이프 reveal + 시머 ============ */
+  .d-line { position: relative; }
+  .d-line::after {
+    content: attr(data-text);
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent);
+    background-size: 250% 100%;
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: 0;
+    animation: shimmer 4.5s ease-in-out infinite;
+    opacity: 0;
+  }
+  .d-line.solid::after, .d-line.grad-line::after { display: none; }
+  .d-grad {
+    background: linear-gradient(90deg, var(--primary), var(--chip), var(--primary));
+    background-size: 200% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: wipeIn 1s cubic-bezier(.22,1,.36,1) .3s both, gradShift 7s ease-in-out 1.2s infinite alternate;
+  }
+  .d-outline {
+    color: transparent; -webkit-text-stroke: 1.5px var(--text-2);
+    animation: wipeIn 1s cubic-bezier(.22,1,.36,1) .15s both;
+  }
+  .d-solid {
+    animation: wipeIn 1s cubic-bezier(.22,1,.36,1) both;
+  }
+  @keyframes wipeIn {
+    from { clip-path: inset(0 100% 0 0); transform: translateX(-20px); opacity: .4; }
+    to { clip-path: inset(0 0 0 0); transform: none; opacity: 1; }
+  }
+  @keyframes shimmer {
+    0% { background-position: 120% 0; opacity: 0; }
+    15% { opacity: 1; }
+    45% { background-position: -20% 0; opacity: 1; }
+    55%, 100% { background-position: -20% 0; opacity: 0; }
+  }
+  /* shimmer는 grad 라인에만 — 별도 처리 */
+  .d-gradline { position: relative; display: block; overflow: hidden; }
+
+  .hidden { display: none; }
+
+  @media (max-width: 800px) {
+    .title { font-size: 52px; }
+  }
+</style>
+</head>
+<body>
+
+<button class="theme-btn" onclick="document.documentElement.classList.toggle('light')">◐</button>
+<div class="switcher">
+  <a href="#a" class="on" data-v="a">A 블러 라이즈</a>
+  <a href="#b" data-v="b">B 글자 스태거</a>
+  <a href="#c" data-v="c">C 패럴랙스</a>
+  <a href="#d" data-v="d">D 와이프+시머</a>
+</div>
+<div class="aurora"></div>
+
+<div class="stage">
+  <div class="inner">
+
+    <!-- A -->
+    <div id="v-a">
+      <div class="kicker a-k">Frontend Engineer</div>
+      <div class="title">
+        <span class="solid a-line">CHOI</span>
+        <span class="outline a-line">JIWOONG</span>
+        <span class="grad a-grad">DEVELOPER</span>
+      </div>
+    </div>
+
+    <!-- B -->
+    <div id="v-b" class="hidden">
+      <div class="kicker">Frontend Engineer</div>
+      <div class="title" id="bTitle">
+        <span class="solid"><span class="b-word"><span>CHOI</span></span></span>
+        <span class="outline"><span class="b-word o"><span>JIWOONG</span></span></span>
+        <span class="grad-line"><span class="b-word g"><span>DEVELOPER</span></span></span>
+      </div>
+    </div>
+
+    <!-- C -->
+    <div id="v-c" class="hidden">
+      <div class="kicker c-kicker">Frontend Engineer</div>
+      <div class="title c-title" id="cTitle">
+        <span class="solid c-line">CHOI</span>
+        <span class="outline c-line">JIWOONG</span>
+        <span class="grad c-grad c-line">DEVELOPER</span>
+      </div>
+    </div>
+
+    <!-- D -->
+    <div id="v-d" class="hidden">
+      <div class="kicker" style="opacity:0;animation:fade .8s ease .1s forwards">Frontend Engineer</div>
+      <div class="title">
+        <span class="solid d-solid">CHOI</span>
+        <span class="outline d-outline">JIWOONG</span>
+        <span class="grad d-grad d-gradline">DEVELOPER</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<button class="replay" id="replay">↻ 다시보기</button>
+
+<script>
+  // B: 글자 단위 분할
+  document.querySelectorAll('#bTitle .b-word > span').forEach(word => {
+    const text = word.textContent;
+    word.textContent = '';
+    [...text].forEach((ch, i) => {
+      const s = document.createElement('span');
+      s.textContent = ch === ' ' ? ' ' : ch;
+      s.style.animationDelay = (i * 45) + 'ms';
+      word.appendChild(s);
+    });
+  });
+  // 단어 간 딜레이: CHOI(0) JIWOONG(4*45+150) DEVELOPER(8*45+300)
+  const words = document.querySelectorAll('#bTitle .b-word');
+  const baseDelays = [0, 380, 800];
+  words.forEach((w, wi) => {
+    [...w.children].forEach((ch, ci) => {
+      ch.style.animationDelay = (baseDelays[wi] + ci * 45) + 'ms';
+    });
+  });
+
+  // C: 마우스 패럴랙스
+  const cTitle = document.getElementById('cTitle');
+  const stage = document.querySelector('.stage');
+  stage.addEventListener('mousemove', e => {
+    const r = stage.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    cTitle.style.transform = `perspective(800px) rotateY(${x * 4}deg) rotateX(${-y * 3}deg)`;
+  });
+  stage.addEventListener('mouseleave', () => {
+    cTitle.style.transform = 'perspective(800px) rotateY(0) rotateX(0)';
+  });
+
+  // variant 전환 + 리플레이
+  const variants = ['a','b','c','d'];
+  function show(v) {
+    variants.forEach(x => document.getElementById('v-' + x).classList.toggle('hidden', x !== v));
+    replay();
+  }
+  function replay() {
+    document.querySelectorAll('.stage .title, .stage .kicker, #v-d .kicker').forEach(el => {
+      el.style.animation = 'none';
+      void el.offsetWidth;
+      el.style.animation = '';
+    });
+    // B 글자 리셋
+    document.querySelectorAll('#bTitle .b-word > span > span').forEach(s => {
+      s.style.animation = 'none';
+      void s.offsetWidth;
+      s.style.animation = '';
+    });
+  }
+  document.querySelectorAll('.switcher a').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelectorAll('.switcher a').forEach(x => x.classList.remove('on'));
+      a.classList.add('on');
+      show(a.dataset.v);
+    });
+  });
+  document.getElementById('replay').addEventListener('click', replay);
+</script>
+</body>
+</html>

@@ -37,7 +37,7 @@ const Wrapper = styled.section({
   flexDirection: "column",
   gap: 48,
   width: "100%",
-  padding: "40px 0",
+  padding: "24px 0",
   overflow: "hidden",
   maskImage:
     "linear-gradient(to right, transparent, #000 12%, #000 88%, transparent)",
@@ -148,7 +148,7 @@ const Cta = styled.a(({ theme }) => ({
   },
 
   "& > span": {
-    color: "#2563eb",
+    color: theme.color.primary,
     transition: "transform 0.2s ease",
   },
 
@@ -167,6 +167,7 @@ function MarqueeRowBase({
   const rowRef = useRef<HTMLDivElement>(null);
   const groupRef = useRef<HTMLUListElement>(null);
   const [metrics, setMetrics] = useState({ copies: 2, groupWidth: 0 });
+  const logosKey = logos.map((logo) => logo.src).join("|");
 
   useEffect(() => {
     const row = rowRef.current;
@@ -177,7 +178,11 @@ function MarqueeRowBase({
       const groupWidth = group.offsetWidth;
       if (!groupWidth) return;
       const copies = Math.ceil(row.clientWidth / groupWidth) + 1;
-      setMetrics({ copies, groupWidth });
+      setMetrics((prev) =>
+        prev.copies === copies && prev.groupWidth === groupWidth
+          ? prev
+          : { copies, groupWidth },
+      );
     };
 
     update();
@@ -185,7 +190,8 @@ function MarqueeRowBase({
     observer.observe(row);
     observer.observe(group);
     return () => observer.disconnect();
-  }, [logos]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [logosKey]);
 
   const { copies, groupWidth } = metrics;
   const duration = groupWidth ? groupWidth / speed : DEFAULT_DURATION;
@@ -224,8 +230,8 @@ const MarqueeRow = memo(MarqueeRowBase);
 
 function LogoMarquee({
   rows,
-  ctaLabel = "Meet our customers",
-  ctaHref = "#customers",
+  ctaLabel,
+  ctaHref,
 }: LogoMarqueeProps) {
   return (
     <Wrapper>
@@ -238,10 +244,12 @@ function LogoMarquee({
         />
       ))}
 
-      <Cta href={ctaHref}>
-        {ctaLabel}
-        <span aria-hidden="true">→</span>
-      </Cta>
+      {ctaLabel && ctaHref && (
+        <Cta href={ctaHref}>
+          {ctaLabel}
+          <span aria-hidden="true">→</span>
+        </Cta>
+      )}
     </Wrapper>
   );
 }

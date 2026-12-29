@@ -1,9 +1,36 @@
 import styled from "@emotion/styled";
+import { keyframes, useTheme } from "@emotion/react";
 import { memo } from "react";
 
 import SelectedProjects from "./SelectedProjects";
+import ResumeCard from "./ResumeCard";
+import LogoMarquee from "./LogoMarquee";
+import { react, reactNative, vercel, android, ios } from "../assets/svgs";
 
 const MOBILE = "@media (max-width: 800px)";
+
+const rise = keyframes`
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+`;
+
+const fade = keyframes`
+  to {
+    opacity: 1;
+  }
+`;
+
+const gradShift = keyframes`
+  from {
+    background-position: 0% 0;
+  }
+  to {
+    background-position: 100% 0;
+  }
+`;
 
 const Wrap = styled.div`
   max-width: 1140px;
@@ -25,14 +52,16 @@ const Hero = styled.div`
   }
 `;
 
-const Kicker = styled.div(({ theme }) => ({
-  fontSize: 13,
-  fontWeight: 700,
-  letterSpacing: "0.2em",
-  textTransform: "uppercase",
-  color: theme.color.chip,
-  marginBottom: 28,
-}));
+const Kicker = styled.div`
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: ${({ theme }) => theme.color.chip};
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: ${fade} 0.6s ease 0.05s forwards;
+`;
 
 const Title = styled.h1(({ theme }) => ({
   margin: 0,
@@ -47,45 +76,43 @@ const Title = styled.h1(({ theme }) => ({
   },
 }));
 
-const OutlineText = styled.span(({ theme }) => ({
-  display: "block",
-  color: "transparent",
-  WebkitTextStroke: `1.5px ${theme.color.textSecondary}`,
-}));
-
-const GradText = styled.span(({ theme }) => ({
-  display: "block",
-  background: `linear-gradient(90deg, ${theme.color.primary}, ${theme.color.chip})`,
-  WebkitBackgroundClip: "text",
-  backgroundClip: "text",
-  color: "transparent",
-}));
-
-const Meta = styled.div`
-  display: flex;
-  gap: 48px;
-  margin-top: 56px;
-  flex-wrap: wrap;
-
-  ${MOBILE} {
-    gap: 28px;
-  }
+const SolidLine = styled.span`
+  display: block;
+  opacity: 0;
+  transform: translateY(60px);
+  filter: blur(12px);
+  animation: ${rise} 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0s forwards;
 `;
 
-const MetaItem = styled.div(({ theme }) => ({
-  "& .k": {
-    fontSize: 11,
-    letterSpacing: "0.15em",
-    textTransform: "uppercase",
-    color: theme.color.textSecondary,
-  },
-  "& .v": {
-    fontSize: 20,
-    fontWeight: 700,
-    marginTop: 6,
-    color: theme.color.text,
-  },
-}));
+const OutlineText = styled.span`
+  display: block;
+  color: transparent;
+  -webkit-text-stroke: 1.5px ${({ theme }) => theme.color.textSecondary};
+  opacity: 0;
+  transform: translateY(60px);
+  filter: blur(12px);
+  animation: ${rise} 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+`;
+
+const GradText = styled.span`
+  display: block;
+  background: linear-gradient(
+    90deg,
+    ${({ theme }) => theme.color.primary},
+    ${({ theme }) => theme.color.chip},
+    ${({ theme }) => theme.color.primary}
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0;
+  transform: translateY(60px);
+  filter: blur(12px);
+  animation:
+    ${gradShift} 6s ease-in-out infinite alternate,
+    ${rise} 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.24s forwards;
+`;
 
 const Rule = styled.div(({ theme }) => ({
   height: 1,
@@ -300,33 +327,43 @@ const experiences = [
 ];
 
 function HomeEditorial() {
+  const theme = useTheme();
+
   return (
     <Wrap>
       <Hero>
         <Kicker>Frontend Engineer</Kicker>
         <Title>
-          CHAE
+          <SolidLine>CHOI</SolidLine>
           <OutlineText>JIWOONG</OutlineText>
           <GradText>DEVELOPER</GradText>
         </Title>
-
-        <Meta>
-          <MetaItem>
-            <div className="k">Focus</div>
-            <div className="v">Web · Mobile</div>
-          </MetaItem>
-
-          <MetaItem>
-            <div className="k">Stack</div>
-            <div className="v">React / TS</div>
-          </MetaItem>
-
-          <MetaItem>
-            <div className="k">Experience</div>
-            <div className="v">5+ years</div>
-          </MetaItem>
-        </Meta>
       </Hero>
+
+      <ResumeCard />
+
+      <LogoMarquee
+        rows={[
+          {
+            id: "row-a",
+            logos: [
+              { src: react },
+              { src: reactNative },
+              { src: android },
+              { src: ios },
+            ],
+            speed: 30,
+          },
+          {
+            id: "row-b",
+            logos: [{ src: vercel }, { src: theme.image.app_store }],
+            speed: 30,
+            reverse: true,
+          },
+        ]}
+        ctaLabel="프로젝트 둘러보기"
+        ctaHref="/projects"
+      />
 
       <Rule />
 

@@ -10,6 +10,7 @@ export { default as ProfileCard } from "./ProfileCard";
 export { default as Projects } from "./Projects";
 export { default as ProjectsCard } from "./ProjectsCard";
 export { default as ProjectDetail } from "./ProjectDetail";
+export { default as ResumeCard } from "./ResumeCard";
 export { default as ScrollToTop } from "./ScrollToTop";
 export { default as SelectedProjects } from "./SelectedProjects";
 export { default as SkillList } from "./SkillList";

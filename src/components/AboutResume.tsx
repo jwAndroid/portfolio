@@ -409,7 +409,7 @@ const Chev = styled.span<{ $open: boolean }>(({ theme }) => ({
   color: muted(theme),
   fontSize: 14,
   transition: "transform .25s",
-  transform: ({ $isOpen }) => ($isOpen ? "rotate(180deg)" : "none"),
+  transform: ({ $open }) => ($open ? "rotate(180deg)" : "none"),
 }));
 
 const ExpBody = styled.ul<{ $open: boolean }>(({ theme, $open }) => ({
