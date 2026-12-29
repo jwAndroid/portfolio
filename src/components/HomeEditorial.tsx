@@ -315,10 +315,12 @@ function HomeEditorial() {
             <div className="k">Focus</div>
             <div className="v">Web · Mobile</div>
           </MetaItem>
+
           <MetaItem>
             <div className="k">Stack</div>
             <div className="v">React / TS</div>
           </MetaItem>
+
           <MetaItem>
             <div className="k">Experience</div>
             <div className="v">5+ years</div>
