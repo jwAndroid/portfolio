@@ -12,17 +12,11 @@ import {
 } from "redux-persist";
 import storage from "redux-persist/lib/storage";
 
-import { card } from "./card";
-import { project } from "./project";
 import { route } from "./route";
-import { detail } from "./detail";
 import { app } from "./app";
 
 const reducers = combineReducers({
   app,
-  card,
-  detail,
-  project,
   route,
 });
 
