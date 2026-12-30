@@ -1,20 +1,49 @@
+import { memo, useState } from "react";
 import styled from "@emotion/styled";
+import { useTheme } from "@emotion/react";
+import {
+  android,
+  aws,
+  docker,
+  figma,
+  firebase,
+  flutter,
+  git,
+  graphql,
+  ios,
+  javascript,
+  jest,
+  kotlin,
+  nextjs,
+  nodejs,
+  postgresql,
+  react,
+  reactNative,
+  redux,
+  tailwind,
+  typescript,
+  vercel,
+  vscode,
+} from "../assets/svgs";
 
 /* ---------- types ---------- */
 type Level = "Beginner" | "Intermediate" | "Advanced";
+type Context = "실무" | "사이드" | "학습 중";
 type Category = "mobile" | "frontend" | "backend" | "tools";
 
 interface Skill {
   name: string;
-  logo: string;
+  icon: string;
+  invertOnDark?: boolean;
   category: Category;
+  context: Context;
   level: Level;
-  percent: number;
-  period: string;
   score: 1 | 2 | 3 | 4 | 5;
+  main?: boolean;
+  related?: string;
 }
 
-/* ---------- category data ---------- */
+/* ---------- data ---------- */
 const categories: { id: Category; title: string }[] = [
   { id: "mobile", title: "Mobile" },
   { id: "frontend", title: "Frontend" },
@@ -22,163 +51,212 @@ const categories: { id: Category; title: string }[] = [
   { id: "tools", title: "Tools & Workflow" },
 ];
 
-/* ---------- skill data ---------- */
 const skills: Skill[] = [
+  // Mobile
   {
     name: "React Native",
-    logo: "⚛️",
+    icon: reactNative,
     category: "mobile",
+    context: "실무",
     level: "Advanced",
-    percent: 85,
-    period: "2년+",
-    score: 4,
+    score: 5,
+    main: true,
+    related: "GknotWallet V3 · Shakalaka",
   },
   {
     name: "Flutter",
-    logo: "🦋",
+    icon: flutter,
     category: "mobile",
+    context: "사이드",
     level: "Advanced",
-    percent: 85,
-    period: "2년+",
     score: 4,
   },
   {
     name: "Android",
-    logo: "🤖",
+    icon: android,
     category: "mobile",
+    context: "실무",
     level: "Advanced",
-    percent: 85,
-    period: "2년+",
     score: 4,
   },
   {
-    name: "React",
-    logo: "⚛️",
-    category: "frontend",
+    name: "iOS",
+    icon: ios,
+    invertOnDark: true,
+    category: "mobile",
+    context: "실무",
     level: "Advanced",
-    percent: 92,
-    period: "4년+",
     score: 4,
+  },
+  {
+    name: "Kotlin",
+    icon: kotlin,
+    category: "mobile",
+    context: "학습 중",
+    level: "Intermediate",
+    score: 3,
+  },
+  // Frontend
+  {
+    name: "React",
+    icon: react,
+    category: "frontend",
+    context: "실무",
+    level: "Advanced",
+    score: 5,
+    main: true,
+    related: "Admin Dashboard · Portfolio",
   },
   {
     name: "TypeScript",
-    logo: "🔷",
+    icon: typescript,
     category: "frontend",
+    context: "실무",
     level: "Advanced",
-    percent: 85,
-    period: "3년+",
-    score: 4,
+    score: 5,
+    main: true,
+    related: "전체 프로젝트",
   },
   {
     name: "Next.js",
-    logo: "▲",
+    icon: nextjs,
+    invertOnDark: true,
     category: "frontend",
+    context: "실무",
     level: "Intermediate",
-    percent: 70,
-    period: "1년+",
     score: 3,
+    main: true,
+    related: "Portfolio Site",
   },
   {
     name: "JavaScript",
-    logo: "🟨",
+    icon: javascript,
     category: "frontend",
+    context: "실무",
     level: "Advanced",
-    percent: 90,
-    period: "4년+",
     score: 4,
   },
   {
     name: "CSS / Tailwind",
-    logo: "🎨",
+    icon: tailwind,
     category: "frontend",
+    context: "실무",
     level: "Intermediate",
-    percent: 65,
-    period: "3년+",
-    score: 3,
-  },
-  {
-    name: "Firebase",
-    logo: "🔥",
-    category: "backend",
-    level: "Intermediate",
-    percent: 60,
-    period: "2년+",
-    score: 3,
-  },
-  {
-    name: "Node.js",
-    logo: "🟢",
-    category: "backend",
-    level: "Intermediate",
-    percent: 62,
-    period: "2년+",
-    score: 3,
-  },
-  {
-    name: "Docker",
-    logo: "🐳",
-    category: "backend",
-    level: "Beginner",
-    percent: 35,
-    period: "6개월",
-    score: 2,
-  },
-  {
-    name: "AWS / Vercel",
-    logo: "☁️",
-    category: "backend",
-    level: "Intermediate",
-    percent: 55,
-    period: "1년+",
     score: 3,
   },
   {
     name: "Redux Toolkit",
-    logo: "🧰",
-    category: "tools",
+    icon: redux,
+    category: "frontend",
+    context: "실무",
     level: "Advanced",
-    percent: 80,
-    period: "3년+",
+    score: 4,
+  },
+  {
+    name: "Jest",
+    icon: jest,
+    category: "frontend",
+    context: "학습 중",
+    level: "Beginner",
+    score: 1,
+  },
+  // Backend & Infra
+  {
+    name: "Firebase",
+    icon: firebase,
+    category: "backend",
+    context: "실무",
+    level: "Intermediate",
+    score: 3,
+  },
+  {
+    name: "Node.js",
+    icon: nodejs,
+    category: "backend",
+    context: "실무",
+    level: "Intermediate",
+    score: 3,
+  },
+  {
+    name: "PostgreSQL",
+    icon: postgresql,
+    category: "backend",
+    context: "사이드",
+    level: "Intermediate",
+    score: 3,
+  },
+  {
+    name: "Docker",
+    icon: docker,
+    category: "backend",
+    context: "학습 중",
+    level: "Beginner",
+    score: 2,
+  },
+  {
+    name: "AWS",
+    icon: aws,
+    invertOnDark: true,
+    category: "backend",
+    context: "실무",
+    level: "Intermediate",
+    score: 3,
+  },
+  {
+    name: "Vercel",
+    icon: vercel,
+    invertOnDark: true,
+    category: "backend",
+    context: "사이드",
+    level: "Intermediate",
+    score: 3,
+  },
+  // Tools & Workflow
+  {
+    name: "Git / GitHub",
+    icon: git,
+    category: "tools",
+    context: "실무",
+    level: "Advanced",
     score: 4,
   },
   {
     name: "Figma",
-    logo: "🎨",
+    icon: figma,
     category: "tools",
+    context: "실무",
     level: "Intermediate",
-    percent: 58,
-    period: "2년+",
     score: 3,
   },
   {
-    name: "Git / GitHub",
-    logo: "🌿",
+    name: "VS Code",
+    icon: vscode,
     category: "tools",
+    context: "실무",
     level: "Advanced",
-    percent: 88,
-    period: "4년+",
     score: 4,
   },
   {
-    name: "Jest / Testing",
-    logo: "🧪",
+    name: "GraphQL",
+    icon: graphql,
     category: "tools",
-    level: "Beginner",
-    percent: 30,
-    period: "학습 중",
-    score: 1,
+    context: "사이드",
+    level: "Intermediate",
+    score: 3,
   },
 ];
 
 const dotSteps = [1, 2, 3, 4, 5];
 
 /* ---------- styles ---------- */
+const mobile = "@media (max-width: 800px)";
+
 const Container = styled.div`
-  max-width: 1140px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 80px 32px 100px;
 
-  @media screen and (max-width: 800px) {
+  ${mobile} {
     padding: 48px 20px 80px;
   }
 `;
@@ -187,51 +265,140 @@ const Header = styled.header`
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  margin-bottom: 48px;
-
-  h1 {
-    font-size: 32px;
-    margin: 0;
-  }
-  p {
-    color: ${({ theme }) => theme.color.textSecondary};
-    font-size: 15px;
-    margin-top: 8px;
-  }
+  gap: 24px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
 `;
 
-const Section = styled.section`
-  margin-bottom: 48px;
+const Title = styled.h1`
+  font-size: 32px;
+  margin: 0;
 `;
 
-const SectionHead = styled.div`
+const Subtitle = styled.p`
+  color: ${({ theme }) => theme.color.textSecondary};
+  font-size: 15px;
+  margin: 8px 0 0;
+`;
+
+const Legend = styled.div`
   display: flex;
-  align-items: baseline;
-  gap: 14px;
-  margin-bottom: 20px;
+  align-items: center;
+  gap: 18px;
+  font-size: 12px;
+  color: ${({ theme }) => theme.color.textSecondary};
+`;
+
+const LegendItem = styled.span`
+  display: flex;
+  align-items: center;
+  gap: 7px;
+`;
+
+const Tabs = styled.div`
+  display: flex;
+  gap: 8px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+`;
+
+const Tab = styled.button<{ active: boolean }>`
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid
+    ${({ theme, active }) => (active ? theme.color.chip : theme.color.border)};
+  background: ${({ theme, active }) =>
+    active ? theme.color.chip : "transparent"};
+  color: ${({ theme, active }) =>
+    active ? theme.color.background : theme.color.textSecondary};
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background 0.2s;
+
+  &:hover {
+    border-color: ${({ theme }) => theme.color.chip};
+    color: ${({ theme, active }) =>
+      active ? theme.color.background : theme.color.text};
+  }
+`;
+
+const Learning = styled.div`
+  margin-top: 56px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  border: 1px solid ${({ theme }) => theme.color.border};
+  border-radius: 14px;
+  background: ${({ theme }) => `${theme.color.chip}08`};
+
+  ${mobile} {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+`;
+
+const LearningTag = styled.span`
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: ${({ theme }) => theme.color.chip};
+  flex-shrink: 0;
+`;
+
+const LearningNames = styled.span`
+  font-size: 14px;
   color: ${({ theme }) => theme.color.textSecondary};
 
-  h2 {
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+  b {
+    color: ${({ theme }) => theme.color.text};
+    font-weight: 600;
   }
-  span {
-    font-size: 12px;
+`;
+
+const Section = styled.section``;
+
+const SectionTitle = styled.h2`
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: ${({ theme }) => theme.color.chip};
+  margin: 48px 0 20px;
+
+  &:first-of-type {
+    margin-top: 0;
   }
-  &::after {
+
+  &::before {
     content: "";
-    flex: 1;
+    width: 28px;
     height: 1px;
-    background: ${({ theme }) => theme.color.border};
+    background: ${({ theme }) => theme.color.chip};
+  }
+
+  span {
+    color: ${({ theme }) => theme.color.textSecondary};
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    font-size: 12px;
   }
 `;
 
 const Grid = styled.div`
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  gap: 16px;
 
   @media (max-width: 900px) {
     grid-template-columns: repeat(2, 1fr);
@@ -241,146 +408,210 @@ const Grid = styled.div`
   }
 `;
 
-const Card = styled.a`
+const Card = styled.div<{ main?: boolean }>`
+  position: relative;
   display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: 24px;
+  align-items: center;
+  gap: 16px;
+  padding: 22px;
   background: ${({ theme }) => theme.color.surface};
-  border: 1px solid ${({ theme }) => theme.color.border};
+  border: 1px solid
+    ${({ theme, main }) => (main ? theme.color.chip : theme.color.border)};
   border-radius: 16px;
-  color: inherit;
-  text-decoration: none;
   transition:
-    transform 0.25s,
-    box-shadow 0.25s,
-    border-color 0.25s;
+    transform 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
 
   &:hover {
-    transform: translateY(-4px);
-    border-color: ${({ theme }) => theme.color.primary};
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    transform: translateY(-3px);
+    border-color: ${({ theme }) => theme.color.chip};
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
   }
 `;
 
-const CardTop = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 14px;
+const MainTag = styled.span`
+  position: absolute;
+  top: -9px;
+  right: 14px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: ${({ theme }) => theme.color.chip};
+  color: ${({ theme }) => theme.color.background};
+  border-radius: 999px;
+  padding: 3px 10px;
+  box-shadow: 0 0 14px ${({ theme }) => `${theme.color.chip}73`};
 `;
 
-const Logo = styled.div`
-  width: 52px;
-  height: 52px;
+const IconBox = styled.div`
+  width: 46px;
+  height: 46px;
+  border-radius: 11px;
   flex-shrink: 0;
+  border: 1px solid ${({ theme }) => theme.color.border};
+  background: ${({ theme }) => theme.color.background};
   display: flex;
   align-items: center;
   justify-content: center;
-  background: ${({ theme }) => theme.color.background};
-  border: 1px solid ${({ theme }) => theme.color.border};
-  border-radius: 12px;
-  font-size: 22px;
+
+  img {
+    width: 26px;
+    height: 26px;
+  }
 `;
 
 const Name = styled.div`
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 700;
 `;
 
-const LevelText = styled.div`
+const ContextTag = styled.div`
   font-size: 12px;
   color: ${({ theme }) => theme.color.textSecondary};
   margin-top: 3px;
 `;
 
-const Bar = styled.div`
-  height: 6px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: ${({ theme }) => theme.color.border};
-`;
-
-const BarFill = styled.div<{ percent: number }>`
-  width: ${({ percent }) => percent}%;
-  height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    ${({ theme }) => theme.color.primary},
-    ${({ theme }) => theme.color.chip}
-  );
-`;
-
-const CardFoot = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 12px;
+const Related = styled.div`
+  font-size: 11px;
   color: ${({ theme }) => theme.color.textSecondary};
+  margin-top: 6px;
+  line-height: 1.5;
+`;
+
+const ScoreCol = styled.span`
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
 `;
 
 const Dots = styled.span`
   display: flex;
-  gap: 5px;
+  gap: 4px;
 `;
 
 const Dot = styled.i<{ active: boolean }>`
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: ${({ active, theme }) =>
     active ? theme.color.chip : theme.color.border};
 `;
 
+const LevelText = styled.span`
+  font-size: 10px;
+  color: ${({ theme }) => theme.color.textSecondary};
+  letter-spacing: 0.04em;
+`;
+
+/* ---------- components ---------- */
 function SkillCard({ skill }: { skill: Skill }) {
-  const { name, logo, level, percent, period, score } = skill;
-  const href = "#";
+  const theme = useTheme();
+  const isLight = theme.color.background === "#FFFFFF";
+  const { name, icon, invertOnDark, context, level, score, main, related } =
+    skill;
 
   return (
-    <Card href={href}>
-      <CardTop>
-        <Logo>{logo}</Logo>
-        <div>
-          <Name>{name}</Name>
-          <LevelText>{level}</LevelText>
-        </div>
-      </CardTop>
-
-      <Bar>
-        <BarFill percent={percent} />
-      </Bar>
-
-      <CardFoot>
-        <span>{period}</span>
+    <Card main={main}>
+      {main && <MainTag>Main</MainTag>}
+      <IconBox>
+        <img
+          src={icon}
+          alt={name}
+          style={invertOnDark && !isLight ? { filter: "invert(1)" } : undefined}
+        />
+      </IconBox>
+      <div>
+        <Name>{name}</Name>
+        {related ? (
+          <Related>{related}</Related>
+        ) : (
+          <ContextTag>{context}</ContextTag>
+        )}
+      </div>
+      <ScoreCol>
         <Dots>
           {dotSteps.map((step) => (
             <Dot key={step} active={step <= score} />
           ))}
         </Dots>
-      </CardFoot>
+        <LevelText>{level}</LevelText>
+      </ScoreCol>
     </Card>
   );
 }
 
-export default function SkillList() {
+function SkillList() {
+  const [activeCat, setActiveCat] = useState<Category | "all">("all");
+
+  const visibleCategories =
+    activeCat === "all"
+      ? categories
+      : categories.filter(({ id }) => id === activeCat);
+
+  const learning = skills.filter(({ context }) => context === "학습 중");
+
   return (
     <Container>
       <Header>
         <div>
-          <h1>Skills</h1>
-          <p>지금까지 사용해온 기술들과 숙련도</p>
+          <Title>Skills</Title>
+          <Subtitle>주로 사용하는 기술 스택</Subtitle>
         </div>
+        <Legend>
+          <LegendItem>
+            <Dots>
+              <Dot active /> <Dot active={false} /> <Dot active={false} />
+              <Dot active={false} /> <Dot active={false} />
+            </Dots>
+            Beginner
+          </LegendItem>
+          <LegendItem>
+            <Dots>
+              <Dot active /> <Dot active /> <Dot active />
+              <Dot active={false} /> <Dot active={false} />
+            </Dots>
+            Intermediate
+          </LegendItem>
+          <LegendItem>
+            <Dots>
+              {dotSteps.map((step) => (
+                <Dot key={step} active />
+              ))}
+            </Dots>
+            Advanced
+          </LegendItem>
+        </Legend>
       </Header>
 
-      {categories.map(({ id, title }) => {
+      <Tabs>
+        <Tab active={activeCat === "all"} onClick={() => setActiveCat("all")}>
+          All
+        </Tab>
+        {categories.map(({ id, title }) => (
+          <Tab
+            key={id}
+            active={activeCat === id}
+            onClick={() => setActiveCat(id)}
+          >
+            {title}
+          </Tab>
+        ))}
+      </Tabs>
+
+      {visibleCategories.map(({ id, title }, index) => {
         const items = skills.filter((skill) => skill.category === id);
 
         return (
           <Section key={id}>
-            <SectionHead>
-              <h2>{title}</h2>
-              <span>{items.length}</span>
-            </SectionHead>
+            <SectionTitle
+              style={index === 0 ? { marginTop: 0 } : { marginTop: "4rem" }}
+            >
+              {title} <span>{items.length}</span>
+            </SectionTitle>
 
             <Grid>
               {items.map((skill) => (
@@ -390,6 +621,21 @@ export default function SkillList() {
           </Section>
         );
       })}
+
+      <Learning>
+        <LearningTag>Currently learning</LearningTag>
+        <LearningNames>
+          {learning.map(({ name }, i) => (
+            <span key={name}>
+              {i > 0 && " · "}
+              <b>{name}</b>
+            </span>
+          ))}{" "}
+          — 최근 관심 기술
+        </LearningNames>
+      </Learning>
     </Container>
   );
 }
+
+export default memo(SkillList);
