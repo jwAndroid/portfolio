@@ -1,7 +1,11 @@
 import styled from "@emotion/styled";
 import { memo } from "react";
 
-const MOBILE = "@media (max-width: 800px)";
+import { Link } from "react-router-dom";
+
+import { MOBILE } from "../styles/breakpoints";
+
+import BaseSectionTitle from "./SectionTitle";
 
 type ProjectItem = {
   title: string;
@@ -49,25 +53,11 @@ const Head = styled.div`
   margin-bottom: 8px;
 `;
 
-const SectionTitle = styled.div(({ theme }) => ({
-  display: "flex",
-  alignItems: "center",
-  gap: 12,
-  fontSize: 13,
-  fontWeight: 700,
-  letterSpacing: "0.15em",
-  textTransform: "uppercase",
-  color: theme.color.chip,
+const SectionTitle = styled(BaseSectionTitle)`
+  font-size: 13px;
+`;
 
-  "&::before": {
-    content: '""',
-    width: 28,
-    height: 1,
-    background: theme.color.chip,
-  },
-}));
-
-const MoreLink = styled.a(({ theme }) => ({
+const MoreLink = styled(Link)(({ theme }) => ({
   fontSize: 13,
   color: theme.color.textSecondary,
   transition: "color .2s",
@@ -88,7 +78,7 @@ const Cards = styled.div`
   }
 `;
 
-const Card = styled.a(({ theme }) => ({
+const Card = styled(Link)(({ theme }) => ({
   display: "block",
   border: `1px solid ${theme.color.border}`,
   borderRadius: 16,
@@ -160,12 +150,12 @@ function FeaturedProjects({
     <div style={{ paddingBottom: 60, marginTop: 40 }}>
       <Head>
         <SectionTitle>Featured Projects</SectionTitle>
-        <MoreLink href={viewAllHref}>View all →</MoreLink>
+        <MoreLink to={viewAllHref}>View all →</MoreLink>
       </Head>
 
       <Cards>
         {projects.map((project) => (
-          <Card key={project.title} href={project.href ?? "#"}>
+          <Card key={project.title} to={project.href ?? "/projects"}>
             <Thumb image={project.image} gradient={project.gradient} />
             <CardBody>
               <CardTitle>{project.title}</CardTitle>

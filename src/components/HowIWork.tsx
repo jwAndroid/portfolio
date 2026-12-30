@@ -1,30 +1,13 @@
 import styled from "@emotion/styled";
 import { Fragment, memo } from "react";
 
-const MOBILE = "@media (max-width: 800px)";
+import { MOBILE } from "../styles/breakpoints";
+
+import SectionTitle from "./SectionTitle";
 
 const Section = styled.section`
   padding: 56px 0;
 `;
-
-const SectionTitle = styled.h2(({ theme }) => ({
-  margin: 0,
-  display: "flex",
-  alignItems: "center",
-  gap: 12,
-  fontSize: 14,
-  fontWeight: 700,
-  letterSpacing: "0.15em",
-  textTransform: "uppercase",
-  color: theme.color.chip,
-
-  "&::before": {
-    content: '""',
-    width: 28,
-    height: 1,
-    background: theme.color.chip,
-  },
-}));
 
 const Pyramid = styled.div`
   margin-top: 44px;

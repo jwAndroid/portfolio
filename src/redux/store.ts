@@ -12,12 +12,10 @@ import {
 } from "redux-persist";
 import storage from "redux-persist/lib/storage";
 
-import { route } from "./route";
 import { app } from "./app";
 
 const reducers = combineReducers({
   app,
-  route,
 });
 
 const persistConfig = {

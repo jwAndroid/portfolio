@@ -12,6 +12,7 @@ const commonTheme = {
 
 export const BlackTheme: Theme = {
   ...commonTheme,
+  isLight: false,
   color: {
     background: "#09090B",
     surface: "#18181B",
@@ -27,6 +28,7 @@ export const BlackTheme: Theme = {
 
 export const LightTheme: Theme = {
   ...commonTheme,
+  isLight: true,
   color: {
     background: "#FFFFFF",
     surface: "#F8FAFC",

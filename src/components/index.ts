@@ -1,6 +1,6 @@
 export { default as AboutResume } from "./AboutResume";
 export { default as ContactCta } from "./ContactCta";
-export { default as Divider } from "./Divider";
+export { default as Container } from "./Container";
 export { default as ExperienceFlow } from "./ExperienceFlow";
 export { default as Footer } from "./Footer";
 export { default as Header } from "./Header";
@@ -13,5 +13,6 @@ export { default as ProjectDetail } from "./ProjectDetail";
 export { default as ResumeCard } from "./ResumeCard";
 export { default as ScrollToTop } from "./ScrollToTop";
 export { default as FeaturedProjects } from "./FeaturedProjects";
+export { default as SectionTitle } from "./SectionTitle";
 export { default as SkillList } from "./SkillList";
 export { default as TechTicker } from "./TechTicker";

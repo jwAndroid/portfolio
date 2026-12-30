@@ -1,6 +1,7 @@
 import styled from "@emotion/styled";
 import { keyframes, useTheme } from "@emotion/react";
 import { memo } from "react";
+import { Link } from "react-router-dom";
 
 import {
   react,
@@ -11,7 +12,7 @@ import {
   nodejs,
 } from "../assets/svgs";
 
-const MOBILE = "@media (max-width: 640px)";
+import { SMALL } from "../styles/breakpoints";
 
 const scroll = keyframes`
   from {
@@ -77,7 +78,7 @@ const Name = styled.span`
   letter-spacing: -0.02em;
   color: ${({ theme }) => theme.color.text};
 
-  ${MOBILE} {
+  ${SMALL} {
     font-size: 17px;
   }
 `;
@@ -103,7 +104,7 @@ const Track = styled.div<{ duration: number }>`
   will-change: transform;
 `;
 
-const Veil = styled.a(({ theme }) => ({
+const Veil = styled(Link)(({ theme }) => ({
   position: "absolute",
   inset: 0,
   zIndex: 3,
@@ -175,7 +176,7 @@ const Strip = styled.div`
     }
   }
 
-  ${MOBILE} {
+  ${SMALL} {
     padding: 24px 0;
   }
 `;
@@ -187,7 +188,7 @@ function TechTicker({
   ctaHref,
 }: TechTickerProps) {
   const theme = useTheme();
-  const isLight = theme.color.background === "#FFFFFF";
+  const { isLight } = theme;
 
   return (
     <Strip>
@@ -218,7 +219,7 @@ function TechTicker({
       </FxWrap>
 
       {ctaLabel && ctaHref && (
-        <Veil className="tt-veil" href={ctaHref}>
+        <Veil className="tt-veil" to={ctaHref}>
           {ctaLabel} <b>→</b>
         </Veil>
       )}

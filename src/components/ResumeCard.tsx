@@ -2,12 +2,12 @@ import styled from "@emotion/styled";
 import { memo, useEffect, useRef, type MouseEvent } from "react";
 import { useNavigate } from "react-router-dom";
 
-const MOBILE = "@media (max-width: 640px)";
+import { MOBILE, SMALL } from "../styles/breakpoints";
 
 const Container = styled.div`
   margin: -16px 0 0;
 
-  ${MOBILE} {
+  ${SMALL} {
     margin: -20px 0 24px;
   }
 `;
@@ -22,8 +22,6 @@ const Card = styled.div(({ theme }) => ({
     radial-gradient(420px 220px at 100% 100%, color-mix(in srgb, ${theme.color.chip} 7%, transparent), transparent 60%),
     color-mix(in srgb, ${theme.color.surface} 45%, transparent)
   `,
-  // backdropFilter: "blur(18px) saturate(160%)",
-  // WebkitBackdropFilter: "blur(18px) saturate(160%)",
   boxShadow:
     "0 24px 60px -24px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06)",
   willChange: "transform",

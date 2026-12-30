@@ -1,11 +1,14 @@
-import { memo, useEffect, useRef, useState } from "react";
+import { memo } from "react";
 import { css } from "@emotion/react";
 import type { Theme } from "@emotion/react";
 import styled from "@emotion/styled";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
-import { useAppDispatch } from "../hooks/useRedux";
-import { changeRoute } from "../redux/route/slice";
+import { useReveal } from "../hooks";
+import { MOBILE } from "../styles/breakpoints";
+
+import BaseContainer from "./Container";
+import BaseSectionTitle from "./SectionTitle";
 
 /* ---------- types ---------- */
 interface Project {
@@ -28,8 +31,8 @@ interface RevealProps {
   visible: boolean;
 }
 
-interface ClickableProps {
-  onClick?: () => void;
+interface LinkableProps {
+  to: string;
 }
 
 /* ---------- data ---------- */
@@ -113,15 +116,14 @@ const activities = [
 ];
 
 /* ---------- theme & global ---------- */
-const mobile = "@media (max-width: 800px)";
+const detailPath = (name: string) =>
+  `/projects/detail/${encodeURIComponent(name)}`;
 
 /* ---------- styles ---------- */
-const Container = styled.div`
-  max-width: 1280px;
-  margin: 0 auto;
+const Container = styled(BaseContainer)`
   padding: 80px 32px 100px;
 
-  ${mobile} {
+  ${MOBILE} {
     padding: 48px 20px 80px;
   }
 `;
@@ -137,23 +139,9 @@ const Subtitle = styled.p`
   margin: 8px 0 48px;
 `;
 
-const SectionTitle = styled.h2`
-  display: flex;
-  align-items: center;
-  gap: 12px;
+const SectionTitle = styled(BaseSectionTitle)`
   font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: ${({ theme }) => theme.color.chip};
   margin: 72px 0 18px;
-
-  &::before {
-    content: "";
-    width: 28px;
-    height: 1px;
-    background: ${({ theme }) => theme.color.chip};
-  }
 
   span {
     color: ${({ theme }) => theme.color.textSecondary};
@@ -188,7 +176,7 @@ const cardBase = ({ visible, theme }: RevealProps & { theme: Theme }) => css`
 
 const isNotVisibleProp = (prop: string) => prop !== "visible";
 
-const FeaturedCard = styled("a", {
+const FeaturedCard = styled(Link, {
   shouldForwardProp: isNotVisibleProp,
 })<RevealProps>`
   ${cardBase};
@@ -204,7 +192,7 @@ const FeaturedCard = styled("a", {
     transform: scale(1.04);
   }
 
-  ${mobile} {
+  ${MOBILE} {
     grid-template-columns: 1fr;
   }
 `;
@@ -214,12 +202,12 @@ const Grid = styled.div`
   grid-template-columns: repeat(2, 1fr);
   gap: 20px;
 
-  ${mobile} {
+  ${MOBILE} {
     grid-template-columns: 1fr;
   }
 `;
 
-const Card = styled("a", { shouldForwardProp: isNotVisibleProp })<RevealProps>`
+const Card = styled(Link, { shouldForwardProp: isNotVisibleProp })<RevealProps>`
   ${cardBase};
   border-radius: 18px;
 
@@ -327,7 +315,7 @@ const ActList = styled.div`
   border-top: 1px solid ${({ theme }) => theme.color.border};
 `;
 
-const ActRow = styled.a`
+const ActRow = styled.div`
   display: flex;
   align-items: center;
   gap: 16px;
@@ -374,30 +362,6 @@ const ActRight = styled.span`
   font-weight: 600;
 `;
 
-function useReveal() {
-  const ref = useRef<HTMLAnchorElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return undefined;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.1 },
-    );
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-
-  return [ref, visible] as const;
-}
-
 /* ---------- components ---------- */
 function Thumbnail({
   image,
@@ -432,23 +396,15 @@ function Chips({ items, spacing }: { items: string[]; spacing?: string }) {
 
 function FeaturedProject({
   project,
-  onClick,
+  to,
 }: {
   project: FeaturedData;
-} & ClickableProps) {
+} & LinkableProps) {
   const { title, desc, chips, grad, color, image } = project;
-  const [ref, visible] = useReveal();
+  const [ref, visible] = useReveal<HTMLAnchorElement>();
 
   return (
-    <FeaturedCard
-      ref={ref}
-      visible={visible}
-      href="detail.html"
-      onClick={(e) => {
-        e.preventDefault();
-        onClick?.();
-      }}
-    >
+    <FeaturedCard ref={ref} visible={visible} to={to}>
       <Thumbnail
         image={image}
         title={title}
@@ -470,24 +426,16 @@ function FeaturedProject({
 
 function ProjectCard({
   project,
-  onClick,
+  to,
 }: {
   project: Project;
-} & ClickableProps) {
+} & LinkableProps) {
   const { title, desc = defaultDesc, chips, grad, color, image } = project;
 
-  const [ref, visible] = useReveal();
+  const [ref, visible] = useReveal<HTMLAnchorElement>();
 
   return (
-    <Card
-      ref={ref}
-      visible={visible}
-      href="detail.html"
-      onClick={(e) => {
-        e.preventDefault();
-        onClick?.();
-      }}
-    >
+    <Card ref={ref} visible={visible} to={to}>
       <Thumbnail
         image={image}
         title={title}
@@ -506,23 +454,12 @@ function ProjectCard({
 }
 
 function Projects() {
-  const navigate = useNavigate();
-  const dispatch = useAppDispatch();
-
-  const handleNavigate = (routeName: string) => () => {
-    dispatch(changeRoute({ routeName }));
-    navigate(`/projects/detail/${encodeURIComponent(routeName)}`);
-  };
-
   return (
     <Container>
       <Title>Projects</Title>
       <Subtitle>지금까지 만들어온 프로젝트들</Subtitle>
 
-      <FeaturedProject
-        project={featured}
-        onClick={handleNavigate(featured.title)}
-      />
+      <FeaturedProject project={featured} to={detailPath(featured.title)} />
 
       <SectionTitle>
         Client &amp; Work <span>회사·클라이언트 프로젝트</span>
@@ -533,7 +470,7 @@ function Projects() {
           <ProjectCard
             key={project.title}
             project={project}
-            onClick={handleNavigate(project.title)}
+            to={detailPath(project.title)}
           />
         ))}
       </Grid>
@@ -546,7 +483,7 @@ function Projects() {
           <ProjectCard
             key={project.title}
             project={project}
-            onClick={handleNavigate(project.title)}
+            to={detailPath(project.title)}
           />
         ))}
       </Grid>
@@ -556,7 +493,7 @@ function Projects() {
       </SectionTitle>
       <ActList>
         {activities.map(({ icon, label, desc, right }) => (
-          <ActRow key={label} href="#" onClick={(e) => e.preventDefault()}>
+          <ActRow key={label}>
             <ActIcon>{icon}</ActIcon>
             <ActLabel>
               <b>{label}</b> <span>— {desc}</span>

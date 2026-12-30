@@ -26,6 +26,11 @@ import {
   vscode,
 } from "../assets/svgs";
 
+import { MOBILE, SMALL, TABLET } from "../styles/breakpoints";
+
+import BaseContainer from "./Container";
+import BaseSectionTitle from "./SectionTitle";
+
 /* ---------- types ---------- */
 type Level = "Beginner" | "Intermediate" | "Advanced";
 type Context = "실무" | "사이드" | "학습 중";
@@ -249,14 +254,10 @@ const skills: Skill[] = [
 const dotSteps = [1, 2, 3, 4, 5];
 
 /* ---------- styles ---------- */
-const mobile = "@media (max-width: 800px)";
-
-const Container = styled.div`
-  max-width: 1280px;
-  margin: 0 auto;
+const Container = styled(BaseContainer)`
   padding: 80px 32px 100px;
 
-  ${mobile} {
+  ${MOBILE} {
     padding: 48px 20px 80px;
   }
 `;
@@ -336,7 +337,7 @@ const Learning = styled.div`
   border-radius: 14px;
   background: ${({ theme }) => `${theme.color.chip}08`};
 
-  ${mobile} {
+  ${MOBILE} {
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
@@ -364,26 +365,12 @@ const LearningNames = styled.span`
 
 const Section = styled.section``;
 
-const SectionTitle = styled.h2`
-  display: flex;
-  align-items: center;
-  gap: 12px;
+const SectionTitle = styled(BaseSectionTitle)`
   font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: ${({ theme }) => theme.color.chip};
   margin: 48px 0 20px;
 
   &:first-of-type {
     margin-top: 0;
-  }
-
-  &::before {
-    content: "";
-    width: 28px;
-    height: 1px;
-    background: ${({ theme }) => theme.color.chip};
   }
 
   span {
@@ -400,10 +387,10 @@ const Grid = styled.div`
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
 
-  @media (max-width: 900px) {
+  ${TABLET} {
     grid-template-columns: repeat(2, 1fr);
   }
-  @media (max-width: 640px) {
+  ${SMALL} {
     grid-template-columns: 1fr;
   }
 `;
@@ -510,7 +497,7 @@ const LevelText = styled.span`
 /* ---------- components ---------- */
 function SkillCard({ skill }: { skill: Skill }) {
   const theme = useTheme();
-  const isLight = theme.color.background === "#FFFFFF";
+  const { isLight } = theme;
   const { name, icon, invertOnDark, context, level, score, main, related } =
     skill;
 

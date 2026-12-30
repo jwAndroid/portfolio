@@ -6,6 +6,8 @@ import styled from "@emotion/styled";
 import { FaGithub } from "react-icons/fa";
 import { MdMail } from "react-icons/md";
 
+import { SMALL as mobile } from "../styles/breakpoints";
+
 import Mark from "./Mark";
 
 /* ---------- types ---------- */
@@ -22,8 +24,6 @@ const pageLinks: FooterLinkItem[] = [
 ];
 
 /* ---------- styles ---------- */
-const mobile = "@media (max-width: 640px)";
-
 const Root = styled.footer`
   background: ${({ theme }) => theme.color.surface};
   border-top: 1px solid ${({ theme }) => theme.color.border};

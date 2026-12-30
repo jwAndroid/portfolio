@@ -7,6 +7,7 @@ import { MdBrightness3, MdBrightness4, MdArrowDropDown } from "react-icons/md";
 
 import { useAppDispatch, useAppSelector } from "../hooks/useRedux";
 import { usePointerDownOutside, useWindowEffect } from "../hooks";
+import { SMALL } from "../styles/breakpoints";
 import HeaderRoutes from "../routes/routes";
 import { toggleTheme } from "../redux/app/slice";
 import { en, jp, ko, Language } from "../i18n";
@@ -52,7 +53,7 @@ const NavigationItem = styled(Link)(({ theme }) => ({
     transition: "0.3s",
   },
 
-  "@media screen and (max-width: 640px)": {
+  [SMALL]: {
     display: "none",
   },
 }));
@@ -73,9 +74,6 @@ const MenuBox = styled.div({
   paddingTop: "20px",
 
   background: "rgba(255, 255, 255, 0.25)",
-
-  // backdropFilter: "blur(16px) saturate(160%)",
-  // WebkitBackdropFilter: "blur(16px) saturate(160%)",
 
   borderBottom: "1px solid rgba(255, 255, 255, 0.25)",
   borderRadius: "0 0 16px 16px",

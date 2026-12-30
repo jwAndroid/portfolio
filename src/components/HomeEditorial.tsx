@@ -18,14 +18,16 @@ import {
   webgl,
 } from "../assets/svgs";
 
+import { MOBILE } from "../styles/breakpoints";
+
 import ContactCta from "./ContactCta";
+import Container from "./Container";
 import ExperienceFlow from "./ExperienceFlow";
 import FeaturedProjects from "./FeaturedProjects";
 import HowIWork from "./HowIWork";
 import ResumeCard from "./ResumeCard";
+import SectionTitle from "./SectionTitle";
 import TechTicker from "./TechTicker";
-
-const MOBILE = "@media (max-width: 800px)";
 
 const rise = keyframes`
   to {
@@ -50,9 +52,7 @@ const gradShift = keyframes`
   }
 `;
 
-const Wrap = styled.div`
-  max-width: 1280px;
-  margin: 0 auto;
+const Wrap = styled(Container)`
   display: flex;
   flex-direction: column;
 
@@ -144,25 +144,6 @@ const Rule = styled.div(({ theme }) => ({
 const Section = styled.section`
   padding: 56px 0;
 `;
-
-const SectionTitle = styled.h2(({ theme }) => ({
-  margin: 0,
-  display: "flex",
-  alignItems: "center",
-  gap: 12,
-  fontSize: 14,
-  fontWeight: 700,
-  letterSpacing: "0.15em",
-  textTransform: "uppercase",
-  color: theme.color.chip,
-
-  "&::before": {
-    content: '""',
-    width: 28,
-    height: 1,
-    background: theme.color.chip,
-  },
-}));
 
 const SectionHead = styled.div`
   display: flex;
@@ -376,7 +357,7 @@ const skills = [
 
 function HomeEditorial() {
   const theme = useTheme();
-  const isLight = theme.color.background === "#FFFFFF";
+  const { isLight } = theme;
 
   return (
     <Wrap>
