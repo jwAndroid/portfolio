@@ -411,13 +411,13 @@ export const ExpCo = styled.span(({ theme }) => ({
   marginTop: 2,
 }));
 
-export const Chev = styled.span<{ $open: boolean }>(({ theme }) => ({
+export const Chev = styled.span<{ $open: boolean }>(({ theme, $open }) => ({
   flexShrink: 0,
   marginTop: 4,
   color: muted(theme),
   fontSize: 14,
   transition: "transform .25s",
-  transform: ({ $open }) => ($open ? "rotate(180deg)" : "none"),
+  transform: $open ? "rotate(180deg)" : "none",
 }));
 
 export const ExpBody = styled.ul<{ $open: boolean }>(({ theme, $open }) => ({
