@@ -62,7 +62,18 @@ const Wrap = styled.div`
   }
 `;
 
+const glowDrift = keyframes`
+  from {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(2%, 2%, 0) scale(1.06);
+  }
+`;
+
 const Hero = styled.div`
+  position: relative;
+  isolation: isolate;
   padding: 80px 0 80px;
   cursor: default;
   user-select: none;
@@ -72,6 +83,27 @@ const Hero = styled.div`
     padding: 48px 0 60px;
   }
 `;
+
+const HeroGlow = styled.div(({ theme }) => ({
+  position: "absolute",
+  inset: "-40px -60px",
+  zIndex: -1,
+  pointerEvents: "none",
+  background: `
+    radial-gradient(38% 55% at 18% 42%, color-mix(in srgb, ${theme.color.chip} 30%, transparent), transparent),
+    radial-gradient(34% 50% at 52% 62%, color-mix(in srgb, ${theme.color.primary} 34%, transparent), transparent),
+    radial-gradient(26% 42% at 82% 28%, color-mix(in srgb, ${theme.color.chip} 18%, transparent), transparent)
+  `,
+  filter: "blur(32px)",
+  opacity: 0,
+  willChange: "transform",
+  animation: `${fade} 1.2s ease 0.3s forwards, ${glowDrift} 16s ease-in-out infinite alternate`,
+
+  [MOBILE]: {
+    inset: "-20px -30px",
+    filter: "blur(22px)",
+  },
+}));
 
 const Kicker = styled.div`
   font-size: 14px;
@@ -380,6 +412,7 @@ function HomeEditorial() {
   return (
     <Wrap>
       <Hero>
+        <HeroGlow />
         <Kicker>PORTFOLIO</Kicker>
         <Title>
           <SolidLine>CHOI</SolidLine>

@@ -22,8 +22,8 @@ const Card = styled.div(({ theme }) => ({
     radial-gradient(420px 220px at 100% 100%, color-mix(in srgb, ${theme.color.chip} 7%, transparent), transparent 60%),
     color-mix(in srgb, ${theme.color.surface} 45%, transparent)
   `,
-  backdropFilter: "blur(18px) saturate(160%)",
-  WebkitBackdropFilter: "blur(18px) saturate(160%)",
+  // backdropFilter: "blur(18px) saturate(160%)",
+  // WebkitBackdropFilter: "blur(18px) saturate(160%)",
   boxShadow:
     "0 24px 60px -24px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06)",
   willChange: "transform",

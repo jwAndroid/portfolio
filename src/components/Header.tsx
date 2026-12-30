@@ -74,8 +74,8 @@ const MenuBox = styled.div({
 
   background: "rgba(255, 255, 255, 0.25)",
 
-  backdropFilter: "blur(16px) saturate(160%)",
-  WebkitBackdropFilter: "blur(16px) saturate(160%)",
+  // backdropFilter: "blur(16px) saturate(160%)",
+  // WebkitBackdropFilter: "blur(16px) saturate(160%)",
 
   borderBottom: "1px solid rgba(255, 255, 255, 0.25)",
   borderRadius: "0 0 16px 16px",
