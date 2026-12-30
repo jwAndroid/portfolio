@@ -28,9 +28,6 @@ export default function useScrollRestoration() {
       return undefined;
     }
 
-    /**
-     * TODO: react-router v6.4+의 데이터 라우터(createBrowserRouter)에 내장 <ScrollRestoration> — 라우터를 통째로 교체
-     */
     const y = positions.get(pathname) ?? 0;
     let tries = 0;
     let timer: ReturnType<typeof setTimeout>;

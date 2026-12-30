@@ -1,8 +1,6 @@
 import { Theme } from "@emotion/react";
 
 export const image = {
-  app_store: require("../src/assets/image/app_store.png"),
-  google_play_store: require("../src/assets/image/google_play_store.png"),
   profile: require("../src/assets/image/profile.jpg"),
 };
 
