@@ -3,7 +3,6 @@ import { I18nextProvider } from "react-i18next";
 import { Provider } from "react-redux";
 import { PersistGate } from "redux-persist/integration/react";
 
-import AppInitializer from "./AppInitializer";
 import AppThemeProvider from "./AppThemeProvider";
 import GlobalStyle from "./GlobalStyle";
 import { I18n } from "./i18n";
@@ -17,11 +16,9 @@ function App() {
         <HelmetProvider>
           <AppThemeProvider>
             <I18nextProvider i18n={I18n}>
-              <AppInitializer>
-                <GlobalStyle />
+              <GlobalStyle />
 
-                <Screens />
-              </AppInitializer>
+              <Screens />
             </I18nextProvider>
           </AppThemeProvider>
         </HelmetProvider>
