@@ -1,7 +1,7 @@
 import styled from "@emotion/styled";
 import type { Theme } from "@emotion/react";
 
-import { SMALL, TABLET } from "../styles/breakpoints";
+import { SMALL, TABLET } from "../../styles/breakpoints";
 
 export const muted = (theme: Theme, ratio = 0.6) =>
   `color-mix(in srgb, ${theme.color.textSecondary} ${ratio * 100}%, transparent)`;

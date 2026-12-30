@@ -1,6 +1,6 @@
 import { memo, useState } from "react";
 
-import { image } from "../styles/theme";
+import { image } from "../../styles/theme";
 import {
 
   Wrap,
@@ -46,7 +46,7 @@ import {
   Badge,
   LearnDesc,
   ActRow,
-} from "./AboutPage.styles";
+} from "./styles";
 import {
   metrics,
   infoRows,
@@ -57,7 +57,7 @@ import {
   stacks,
   learnItems,
   activities,
-} from "./AboutPage.data";
+} from "./data";
 
 function AboutPage() {
   const [openIndex, setOpenIndex] = useState(0);

@@ -1,9 +1,9 @@
 import { ReactNode, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import { useReveal } from "../hooks";
+import { useReveal } from "../../hooks";
 
-import SectionTitle from "./SectionTitle";
+import SectionTitle from "../SectionTitle";
 import {
   Container,
   RevealBox,
@@ -50,8 +50,8 @@ import {
   LbPrev,
   LbNext,
   LbCount,
-} from "./ProjectDetailPage.styles";
-import { project } from "./ProjectDetailPage.data";
+} from "./styles";
+import { project } from "./data";
 
 /* ---------- components ---------- */
 function Reveal({ children }: { children: ReactNode }) {

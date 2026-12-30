@@ -1,8 +1,8 @@
 import styled from "@emotion/styled";
 
-import { SMALL } from "../styles/breakpoints";
+import { SMALL } from "../../styles/breakpoints";
 
-import BaseContainer from "./Container";
+import BaseContainer from "../Container";
 
 export const Container = styled(BaseContainer)`
   max-width: 960px;

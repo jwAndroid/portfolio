@@ -1,4 +1,4 @@
-import { reactNative, typescript, walletconnect } from "../assets/svgs";
+import { reactNative, typescript, walletconnect } from "../../assets/svgs";
 
 /* ---------- types ---------- */
 export interface Screenshot {
