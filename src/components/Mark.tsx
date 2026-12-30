@@ -8,7 +8,7 @@ type InitialType = {
 const Initial = styled.div<InitialType>(({ theme, fontSize }) => ({
   display: "inline-flex",
   alignItems: "baseline",
-  fontFamily: "Inter, sans-serif",
+  fontFamily: "inherit",
   fontSize,
   fontWeight: 800,
   letterSpacing: "1px",

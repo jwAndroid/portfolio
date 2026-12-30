@@ -65,19 +65,26 @@ const Icon = styled.img`
   flex-shrink: 0;
 `;
 
-const Name = styled.span(({ theme }) => ({
-  fontFamily: "Georgia, 'Times New Roman', serif",
-  fontSize: 21,
-  fontWeight: 800,
-  letterSpacing: "-0.02em",
-  color: theme.color.text,
+const Name = styled.span`
+  font-family:
+    "Pretendard Variable",
+    Pretendard,
+    "Pretendard JP",
+    system-ui,
+    sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: ${({ theme }) => theme.color.text};
 
-  [MOBILE]: {
-    fontSize: 17,
-  },
-}));
+  ${MOBILE} {
+    font-size: 17px;
+  }
+`;
 
 const Category = styled.span(({ theme }) => ({
+  fontFamily:
+    '"Pretendard Variable", Pretendard, "Pretendard JP", system-ui, sans-serif',
   fontSize: 12,
   color: theme.color.textSecondary,
   letterSpacing: "0.1em",

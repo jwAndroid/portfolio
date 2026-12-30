@@ -18,9 +18,20 @@ const styles = (theme: Theme) => css`
     background: ${theme.color.surface};
     color: ${theme.color.text};
     overflow-x: hidden;
+    font-family:
+      "Pretendard Variable",
+      Pretendard,
+      "Pretendard JP",
+      -apple-system,
+      BlinkMacSystemFont,
+      system-ui,
+      "Segoe UI",
+      "Malgun Gothic",
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
-  /* surface 배경 위에 얹는 은은한 그라데이션 틴트 */
   body::before {
     content: "";
     position: fixed;
