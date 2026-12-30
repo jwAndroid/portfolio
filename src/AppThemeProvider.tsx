@@ -1,6 +1,6 @@
 import { ThemeProvider } from "@emotion/react";
 
-import { BlackTheme, LightTheme } from "./theme";
+import { BlackTheme, LightTheme } from "./styles/theme";
 import { useAppSelector } from "./hooks/useRedux";
 
 function AppThemeProvider({ children }: { children: React.ReactNode }) {

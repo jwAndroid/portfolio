@@ -8,7 +8,7 @@ import { MdBrightness3, MdBrightness4, MdArrowDropDown } from "react-icons/md";
 import { useAppDispatch, useAppSelector } from "../hooks/useRedux";
 import { usePointerDownOutside, useWindowEffect } from "../hooks";
 import { SMALL } from "../styles/breakpoints";
-import HeaderRoutes from "../routes/routes";
+import navLinks from "./navLinks";
 import { toggleTheme } from "../redux/app/slice";
 import { en, jp, ko, Language } from "../i18n";
 import Logo from "./Logo";
@@ -261,7 +261,7 @@ function Header() {
 
       <ActionContainer>
         <NavigationContainer>
-          {HeaderRoutes.map((route) => (
+          {navLinks.map((route) => (
             <NavigationItem key={route.routeName} to={route.routeName}>
               {t(route.name)}
             </NavigationItem>
@@ -296,7 +296,7 @@ function Header() {
 
       {isMore && (
         <MenuBox>
-          {HeaderRoutes.map((route) => (
+          {navLinks.map((route) => (
             <MenuText
               key={route.routeName}
               to={route.routeName}

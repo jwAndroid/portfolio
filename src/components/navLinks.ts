@@ -1,4 +1,4 @@
-const HeaderRoutes = [
+const navLinks = [
   {
     name: "Home",
     routeName: "/",
@@ -17,4 +17,4 @@ const HeaderRoutes = [
   },
 ];
 
-export default HeaderRoutes;
+export default navLinks;

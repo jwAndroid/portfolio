@@ -1,6 +1,6 @@
 import { memo, useState } from "react";
 
-import { image } from "../theme";
+import { image } from "../styles/theme";
 import {
 
   Wrap,

@@ -1,6 +1,6 @@
 import "@emotion/react";
 
-import { image } from "./theme";
+import { image } from "./styles/theme";
 
 declare module "*.png";
 declare module "*.jpg";

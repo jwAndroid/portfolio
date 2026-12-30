@@ -7,7 +7,7 @@ import AppThemeProvider from "./AppThemeProvider";
 import GlobalStyle from "./GlobalStyle";
 import { I18n } from "./i18n";
 import { persistor, store } from "./redux/store";
-import Screens from "./Screens";
+import AppRoutes from "./AppRoutes";
 
 function App() {
   return (
@@ -18,7 +18,7 @@ function App() {
             <I18nextProvider i18n={I18n}>
               <GlobalStyle />
 
-              <Screens />
+              <AppRoutes />
             </I18nextProvider>
           </AppThemeProvider>
         </HelmetProvider>

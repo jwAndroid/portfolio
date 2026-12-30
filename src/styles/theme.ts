@@ -1,7 +1,7 @@
 import { Theme } from "@emotion/react";
 
 export const image = {
-  profile: require("../src/assets/image/profile.jpg"),
+  profile: require("../assets/images/profile.jpg"),
 };
 
 const commonTheme = {
