@@ -1,4 +1,5 @@
 import { memo } from "react";
+import { Helmet } from "react-helmet-async";
 
 import { useReveal } from "../../hooks";
 
@@ -121,6 +122,8 @@ function ProjectCard({
 function ProjectsPage() {
   return (
     <Container>
+      <Helmet title="Projects" />
+
       <Title>Projects</Title>
       <Subtitle>지금까지 만들어온 프로젝트들</Subtitle>
 

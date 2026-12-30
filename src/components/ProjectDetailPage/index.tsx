@@ -1,4 +1,5 @@
 import { ReactNode, useEffect, useRef, useState } from "react";
+import { Helmet } from "react-helmet-async";
 import { useNavigate } from "react-router-dom";
 
 import { useReveal } from "../../hooks";
@@ -124,6 +125,8 @@ export default function ProjectDetailPage() {
 
   return (
     <Container>
+      <Helmet title="Detail" />
+
       <Reveal>
         <Hero>[ 히어로 이미지 / 스크린샷 ]</Hero>
       </Reveal>

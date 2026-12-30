@@ -1,20 +1,26 @@
 import { memo } from "react";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 
-import { About, Home, ProjectDetail, Projects, Skills } from "./routes";
-import { NotFound } from "./components";
+import {
+  AboutPage,
+  HomePage,
+  NotFound,
+  ProjectDetailPage,
+  ProjectsPage,
+  SkillsPage,
+} from "./components";
 import MainLayout from "./MainLayout";
 
-function Screens() {
+function AppRoutes() {
   return (
     <Router>
       <Routes>
         <Route element={<MainLayout />}>
-          <Route index element={<Home />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/projects/detail/:name" element={<ProjectDetail />} />
-          <Route path="/skills" element={<Skills />} />
-          <Route path="/about" element={<About />} />
+          <Route index element={<HomePage />} />
+          <Route path="/projects" element={<ProjectsPage />} />
+          <Route path="/projects/detail/:name" element={<ProjectDetailPage />} />
+          <Route path="/skills" element={<SkillsPage />} />
+          <Route path="/about" element={<AboutPage />} />
         </Route>
 
         <Route path="*" element={<NotFound />} />
@@ -23,4 +29,4 @@ function Screens() {
   );
 }
 
-export default memo(Screens);
+export default memo(AppRoutes);

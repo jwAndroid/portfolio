@@ -1,4 +1,5 @@
 import { memo, useState } from "react";
+import { Helmet } from "react-helmet-async";
 
 import { image } from "../../styles/theme";
 import {
@@ -64,6 +65,8 @@ function AboutPage() {
 
   return (
     <Wrap>
+      <Helmet title="About" />
+
       <PageTitle>About</PageTitle>
       <PageSub>경력과 프로젝트를 정리한 이력서</PageSub>
 

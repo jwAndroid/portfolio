@@ -1,5 +1,6 @@
 import { useTheme } from "@emotion/react";
 import { memo } from "react";
+import { Helmet } from "react-helmet-async";
 
 import ContactCta from "../ContactCta";
 import CareerTimeline from "../CareerTimeline";
@@ -46,6 +47,8 @@ function HomePage() {
 
   return (
     <Wrap>
+      <Helmet title="JW | Application Developer" />
+
       <Hero>
         <Kicker>PORTFOLIO</Kicker>
         <Title>

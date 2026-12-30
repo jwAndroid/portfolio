@@ -1,5 +1,6 @@
 import { memo, useState } from "react";
 import { useTheme } from "@emotion/react";
+import { Helmet } from "react-helmet-async";
 
 import { categories, dotSteps, skills } from "./data";
 import {
@@ -78,6 +79,8 @@ function SkillsPage() {
 
   return (
     <Container>
+      <Helmet title="Skills" />
+
       <Header>
         <div>
           <Title>Skills</Title>
