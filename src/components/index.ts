@@ -11,7 +11,6 @@ export { default as PageNotFound } from "./PageNotFound";
 export { default as Projects } from "./Projects";
 export { default as ProjectDetail } from "./ProjectDetail";
 export { default as ResumeCard } from "./ResumeCard";
-export { default as ScrollToTop } from "./ScrollToTop";
 export { default as FeaturedProjects } from "./FeaturedProjects";
 export { default as SectionTitle } from "./SectionTitle";
 export { default as SkillList } from "./SkillList";
