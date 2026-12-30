@@ -207,7 +207,7 @@ const Side = styled.aside`
 const InfoRow = styled.div(({ theme }) => ({
   display: "flex",
   gap: 12,
-  padding: "9px 0",
+  padding: "14px 0",
   borderBottom: `1px solid ${theme.color.border}`,
   fontSize: 13,
 
@@ -237,12 +237,12 @@ const MiniTitle = styled.div(({ theme }) => ({
   letterSpacing: "0.15em",
   textTransform: "uppercase",
   color: theme.color.chip,
-  marginBottom: 14,
+  marginBottom: 6,
 }));
 
 const Cert = styled.div(({ theme }) => ({
   fontSize: 13,
-  padding: "8px 0",
+  padding: "13px 0",
   borderBottom: `1px solid ${theme.color.border}`,
 
   "&:last-child": {
@@ -1012,6 +1012,30 @@ function AboutResume() {
 
           <section>
             <SectionNum>02</SectionNum>
+            <SectionTitle>How I Work</SectionTitle>
+            <Quote>
+              &ldquo;만들어달라는 것을 만드는 게 아니라, 필요한 것을
+              만듭니다.&rdquo;
+            </Quote>
+            <Prose>
+              일을 시작할 때 <b>왜 필요한지부터 묻습니다.</b> 문제의 배경을
+              이해하면 더 작은 범위로 더 큰 효과를 내는 방법이 보이고,
+              불필요한 화면을 만들지 않게 됩니다.
+            </Prose>
+            <Prose>
+              그 다음은 <b>작게 쪼개서 빠르게</b> 만듭니다. 동작하는 단위로
+              나누고 피드백 주기를 짧게 가져갑니다. 방향이 틀어져도 금방
+              돌아올 수 있으니까요.
+            </Prose>
+            <Prose>
+              코드는 <b>나중의 나를 돕도록</b> 씁니다. 타입과 테스트가 속도를
+              늦추는 게 아니라 오히려 지켜줍니다. 마지막으로 로딩, 빈 화면,
+              인터랙션 같은 <b>디테일의 끝</b>까지 챙깁니다.
+            </Prose>
+          </section>
+
+          <section>
+            <SectionNum>03</SectionNum>
             <SectionTitle>
               대표 프로젝트{" "}
               <TitleLink href="/projects">전체 프로젝트 보기</TitleLink>
@@ -1027,7 +1051,7 @@ function AboutResume() {
           </section>
 
           <section>
-            <SectionNum>03</SectionNum>
+            <SectionNum>04</SectionNum>
             <SectionTitle>
               경력기술서{" "}
               <span className="count">총 {careers.length}개 경력</span>
@@ -1053,7 +1077,7 @@ function AboutResume() {
           </section>
 
           <section>
-            <SectionNum>04</SectionNum>
+            <SectionNum>05</SectionNum>
             <SectionTitle>기술 스택</SectionTitle>
             <StackCarousel>
               {stacks.map((s) => (
@@ -1066,7 +1090,7 @@ function AboutResume() {
           </section>
 
           <section>
-            <SectionNum>05</SectionNum>
+            <SectionNum>06</SectionNum>
             <SectionTitle>
               학습 중{" "}
               <span className="count">
@@ -1090,7 +1114,7 @@ function AboutResume() {
           </section>
 
           <section>
-            <SectionNum>06</SectionNum>
+            <SectionNum>07</SectionNum>
             <SectionTitle>개인 프로젝트</SectionTitle>
             <div>
               {activities.map((a) => (
