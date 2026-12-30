@@ -1,7 +1,7 @@
 import { memo } from "react";
 
-function PageNotFound() {
+function NotFound() {
   return <p>NotFoundPage</p>;
 }
 
-export default memo(PageNotFound);
+export default memo(NotFound);

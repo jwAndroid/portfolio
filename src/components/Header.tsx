@@ -11,7 +11,7 @@ import { SMALL } from "../styles/breakpoints";
 import HeaderRoutes from "../routes/routes";
 import { toggleTheme } from "../redux/app/slice";
 import { en, jp, ko, Language } from "../i18n";
-import Mark from "./Mark";
+import Logo from "./Logo";
 
 const HeaderContainer = styled.header<{ isVisible: boolean }>(
   ({ theme, isVisible }) => ({
@@ -252,9 +252,9 @@ function Header() {
   return (
     <HeaderContainer isVisible={isHeaderVisible}>
       {windowWidth >= 640 ? (
-        <Mark fontSize={30} onClick={() => navigate("/")}>
+        <Logo fontSize={30} onClick={() => navigate("/")}>
           JW
-        </Mark>
+        </Logo>
       ) : (
         <MenuButton size={20} onClick={onClickMenu} />
       )}

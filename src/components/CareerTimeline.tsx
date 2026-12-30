@@ -180,7 +180,7 @@ function FlowRow({
   );
 }
 
-function ExperienceFlow({ style }: { style?: CSSProperties }) {
+function CareerTimeline({ style }: { style?: CSSProperties }) {
   return (
     <Section style={style}>
       <SectionTitle>Experience</SectionTitle>
@@ -190,4 +190,4 @@ function ExperienceFlow({ style }: { style?: CSSProperties }) {
   );
 }
 
-export default memo(ExperienceFlow);
+export default memo(CareerTimeline);

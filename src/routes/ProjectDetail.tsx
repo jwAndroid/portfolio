@@ -1,15 +1,15 @@
 import { memo } from "react";
 import { Helmet } from "react-helmet-async";
 
-import { ProjectDetail } from "../components";
+import { ProjectDetailPage } from "../components";
 
-function Detail() {
+function ProjectDetail() {
   return (
     <>
       <Helmet title="Detail" />
-      <ProjectDetail />
+      <ProjectDetailPage />
     </>
   );
 }
 
-export default memo(Detail);
+export default memo(ProjectDetail);

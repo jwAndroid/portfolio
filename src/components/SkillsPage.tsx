@@ -531,7 +531,7 @@ function SkillCard({ skill }: { skill: Skill }) {
   );
 }
 
-function SkillList() {
+function SkillsPage() {
   const [activeCat, setActiveCat] = useState<Category | "all">("all");
 
   const visibleCategories =
@@ -625,4 +625,4 @@ function SkillList() {
   );
 }
 
-export default memo(SkillList);
+export default memo(SkillsPage);

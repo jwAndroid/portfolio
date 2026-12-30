@@ -33,13 +33,13 @@ const Initial = styled.div<InitialType>(({ theme, fontSize }) => ({
   },
 }));
 
-type MarkType = {
+type LogoProps = {
   children: string;
   fontSize: number;
   onClick?: () => void;
 };
 
-function Mark({ children, onClick, fontSize }: MarkType) {
+function Logo({ children, onClick, fontSize }: LogoProps) {
   return (
     <Initial fontSize={fontSize} onClick={onClick}>
       {children}
@@ -47,4 +47,4 @@ function Mark({ children, onClick, fontSize }: MarkType) {
   );
 }
 
-export default memo(Mark);
+export default memo(Logo);

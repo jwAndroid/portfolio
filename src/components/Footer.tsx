@@ -6,9 +6,9 @@ import styled from "@emotion/styled";
 import { FaGithub } from "react-icons/fa";
 import { MdMail } from "react-icons/md";
 
-import { SMALL as mobile } from "../styles/breakpoints";
+import { SMALL } from "../styles/breakpoints";
 
-import Mark from "./Mark";
+import Logo from "./Logo";
 
 /* ---------- types ---------- */
 interface FooterLinkItem {
@@ -30,7 +30,7 @@ const Root = styled.footer`
   color: ${({ theme }) => theme.color.text};
   padding: 56px 32px;
 
-  ${mobile} {
+  ${SMALL} {
     padding: 40px 20px;
   }
 `;
@@ -53,7 +53,7 @@ const Row = styled.div`
   border-top: 1px solid ${({ theme }) => theme.color.border};
   padding-top: 28px;
 
-  ${mobile} {
+  ${SMALL} {
     gap: 20px;
   }
 `;
@@ -128,7 +128,7 @@ function Footer() {
   return (
     <Root>
       <Inner>
-        <Mark fontSize={56}>JW</Mark>
+        <Logo fontSize={56}>JW</Logo>
 
         <Sub>Mobile / Frontend Developer</Sub>
 

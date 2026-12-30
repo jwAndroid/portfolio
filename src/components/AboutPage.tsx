@@ -46,7 +46,7 @@ import {
   Badge,
   LearnDesc,
   ActRow,
-} from "./AboutResume.styles";
+} from "./AboutPage.styles";
 import {
   metrics,
   infoRows,
@@ -57,9 +57,9 @@ import {
   stacks,
   learnItems,
   activities,
-} from "./AboutResume.data";
+} from "./AboutPage.data";
 
-function AboutResume() {
+function AboutPage() {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
@@ -278,4 +278,4 @@ function AboutResume() {
   );
 }
 
-export default memo(AboutResume);
+export default memo(AboutPage);

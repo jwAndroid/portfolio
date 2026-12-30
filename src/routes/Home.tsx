@@ -1,14 +1,14 @@
 import { memo } from "react";
 import { Helmet } from "react-helmet-async";
 
-import { HomeEditorial } from "../components";
+import { HomePage } from "../components";
 
 function Home() {
   return (
     <>
       <Helmet title="JW | Application Developer" />
 
-      <HomeEditorial />
+      <HomePage />
     </>
   );
 }

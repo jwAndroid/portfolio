@@ -50,8 +50,8 @@ import {
   LbPrev,
   LbNext,
   LbCount,
-} from "./ProjectDetail.styles";
-import { project } from "./ProjectDetail.data";
+} from "./ProjectDetailPage.styles";
+import { project } from "./ProjectDetailPage.data";
 
 /* ---------- components ---------- */
 function Reveal({ children }: { children: ReactNode }) {
@@ -64,7 +64,7 @@ function Reveal({ children }: { children: ReactNode }) {
   );
 }
 
-export default function ProjectDetail() {
+export default function ProjectDetailPage() {
   const navigate = useNavigate();
 
   const {

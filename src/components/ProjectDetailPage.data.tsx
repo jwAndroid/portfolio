@@ -21,7 +21,7 @@ export interface Metric {
   label: string;
 }
 
-export interface ProjectDetailData {
+export interface ProjectDetailPageData {
   period: string;
   title: string;
   lead: string;
@@ -40,7 +40,7 @@ export interface ProjectDetailData {
 }
 
 /* ---------- data ---------- */
-export const project: ProjectDetailData = {
+export const project: ProjectDetailPageData = {
   period: "2024.06 — 2025.02 · 회사 프로젝트",
   title: "GknotWallet V3",
   lead: "BLE 하드웨어 지갑 연동과 Web3 기능을 전면 재구축한 지갑 앱. 레거시 구조를 걷어내고 인증·결제·지갑 연동을 하나의 파이프라인으로 통합했습니다.",

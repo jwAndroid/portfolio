@@ -22,10 +22,10 @@ import { MOBILE } from "../styles/breakpoints";
 
 import ContactCta from "./ContactCta";
 import Container from "./Container";
-import ExperienceFlow from "./ExperienceFlow";
+import CareerTimeline from "./CareerTimeline";
 import FeaturedProjects from "./FeaturedProjects";
 import HowIWork from "./HowIWork";
-import ResumeCard from "./ResumeCard";
+import ProfileCard from "./ProfileCard";
 import SectionTitle from "./SectionTitle";
 import TechTicker from "./TechTicker";
 
@@ -355,7 +355,7 @@ const skills = [
   },
 ];
 
-function HomeEditorial() {
+function HomePage() {
   const theme = useTheme();
   const { isLight } = theme;
 
@@ -370,7 +370,7 @@ function HomeEditorial() {
         </Title>
       </Hero>
 
-      <ResumeCard />
+      <ProfileCard />
 
       <TechTicker ctaLabel="" ctaHref="/projects" />
 
@@ -385,7 +385,7 @@ function HomeEditorial() {
         </BioText>
       </BioSection>
 
-      <ExperienceFlow style={{ paddingTop: 0 }} />
+      <CareerTimeline style={{ paddingTop: 0 }} />
 
       <Rule style={{ margin: 0 }} />
 
@@ -459,4 +459,4 @@ function HomeEditorial() {
   );
 }
 
-export default memo(HomeEditorial);
+export default memo(HomePage);

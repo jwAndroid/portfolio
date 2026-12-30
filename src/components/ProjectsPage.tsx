@@ -453,7 +453,7 @@ function ProjectCard({
   );
 }
 
-function Projects() {
+function ProjectsPage() {
   return (
     <Container>
       <Title>Projects</Title>
@@ -506,4 +506,4 @@ function Projects() {
   );
 }
 
-export default memo(Projects);
+export default memo(ProjectsPage);

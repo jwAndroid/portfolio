@@ -165,7 +165,7 @@ const stats = [
   { n: "5", suffix: "년+", t: "개발 경력" },
 ];
 
-function ResumeCard() {
+function ProfileCard() {
   const navigate = useNavigate();
 
   const cardRef = useRef<HTMLDivElement>(null);
@@ -281,4 +281,4 @@ function ResumeCard() {
   );
 }
 
-export default memo(ResumeCard);
+export default memo(ProfileCard);
