@@ -1,4 +1,4 @@
-const navLinks = [
+export const navLinks = [
   {
     name: "Home",
     routeName: "/",
@@ -16,5 +16,3 @@ const navLinks = [
     routeName: "/about",
   },
 ];
-
-export default navLinks;
