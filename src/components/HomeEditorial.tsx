@@ -1,8 +1,27 @@
 import styled from "@emotion/styled";
-import { keyframes } from "@emotion/react";
+import { keyframes, useTheme } from "@emotion/react";
 import { memo } from "react";
+import { Link } from "react-router-dom";
 
-import SelectedProjects from "./SelectedProjects";
+import {
+  android,
+  ios,
+  nextjs,
+  nodejs,
+  react,
+  reactNative,
+  rust,
+  stripe,
+  threejs,
+  typescript,
+  walletconnect,
+  webgl,
+} from "../assets/svgs";
+
+import ContactCta from "./ContactCta";
+import ExperienceFlow from "./ExperienceFlow";
+import FeaturedProjects from "./FeaturedProjects";
+import HowIWork from "./HowIWork";
 import ResumeCard from "./ResumeCard";
 import TechTicker from "./TechTicker";
 
@@ -32,7 +51,7 @@ const gradShift = keyframes`
 `;
 
 const Wrap = styled.div`
-  max-width: 1140px;
+  max-width: 1280px;
   margin: 0 auto;
   // padding: 40px 32px 0;
   display: flex;
@@ -45,6 +64,9 @@ const Wrap = styled.div`
 
 const Hero = styled.div`
   padding: 80px 0 80px;
+  cursor: default;
+  user-select: none;
+  caret-color: transparent;
 
   ${MOBILE} {
     padding: 48px 0 60px;
@@ -118,190 +140,243 @@ const Rule = styled.div(({ theme }) => ({
   margin: "24px 0",
 }));
 
-const Columns = styled.div`
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
-  padding-bottom: 56px;
-
-  ${MOBILE} {
-    grid-template-columns: 1fr;
-    gap: 40px;
-    padding-bottom: 32px;
-  }
+const Section = styled.section`
+  padding: 56px 0;
 `;
-
-const SectionNum = styled.div(({ theme }) => ({
-  fontSize: 11,
-  fontWeight: 700,
-  letterSpacing: "0.15em",
-  color: theme.color.chip,
-  marginBottom: 8,
-}));
 
 const SectionTitle = styled.h2(({ theme }) => ({
   margin: 0,
-  fontSize: 13,
+  display: "flex",
+  alignItems: "center",
+  gap: 12,
+  fontSize: 14,
+  fontWeight: 700,
   letterSpacing: "0.15em",
   textTransform: "uppercase",
-  color: theme.color.textSecondary,
+  color: theme.color.chip,
+
+  "&::before": {
+    content: '""',
+    width: 28,
+    height: 1,
+    background: theme.color.chip,
+  },
 }));
 
-const AboutText = styled.p(({ theme }) => ({
-  margin: "20px 0 0",
-  fontSize: 16,
-  lineHeight: 1.9,
-  color: theme.color.textSecondary,
-}));
-
-const WorkList = styled.ul`
-  margin: 8px 0 0;
-  liststyle: "none";
+const SectionHead = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 `;
 
-const WorkItem = styled.li(({ theme }) => ({
-  display: "flex",
-  justifyContent: "space-between",
-  alignItems: "center",
-  padding: "16px 0",
-  borderBottom: `1px solid ${theme.color.border}`,
-  fontSize: 15,
+const ViewAll = styled(Link)(({ theme }) => ({
+  fontSize: 12,
   fontWeight: 600,
-  color: theme.color.text,
-  cursor: "pointer",
-  transition: "color .2s, padding-left .2s",
-
-  "&:last-child": {
-    borderBottom: "none",
-  },
+  color: theme.color.textSecondary,
+  textDecoration: "none",
+  transition: "color 0.2s",
 
   "&:hover": {
-    color: theme.color.primary,
-    paddingLeft: 8,
-  },
-
-  "& span:last-child": {
-    fontSize: 12,
-    color: theme.color.textSecondary,
-    fontWeight: 400,
+    color: theme.color.chip,
   },
 }));
 
-const NowItem = styled.div(({ theme }) => ({
-  display: "flex",
-  gap: 14,
-  padding: "14px 0",
-  borderBottom: `1px solid ${theme.color.border}`,
-  fontSize: 15,
-  lineHeight: 1.6,
+const BioSection = styled.section`
+  position: relative;
+  isolation: isolate;
+  padding: 96px 0;
+`;
 
-  "&:last-child": {
-    borderBottom: "none",
-  },
+const BioGlow = styled.div(({ theme }) => ({
+  position: "absolute",
+  inset: 0,
+  zIndex: 0,
+  pointerEvents: "none",
+  background: `linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, ${theme.color.chip} 14%, transparent) 30%,
+    color-mix(in srgb, ${theme.color.primary} 14%, transparent) 70%,
+    transparent
+  )`,
+  filter: "blur(40px)",
 }));
 
-const NowTag = styled.span(({ theme }) => ({
-  flexShrink: 0,
-  width: 76,
-  fontSize: 11,
+const BioText = styled.p(({ theme }) => ({
+  position: "relative",
+  zIndex: 1,
+  margin: "20px auto 0",
+  fontSize: "clamp(24px, 3.4vw, 34px)",
   fontWeight: 700,
-  letterSpacing: "0.08em",
-  textTransform: "uppercase",
-  color: theme.color.chip,
-  paddingTop: 3,
+  lineHeight: 1.55,
+  letterSpacing: "-0.03em",
+  maxWidth: 1020,
+  textAlign: "center",
+  color: theme.color.text,
+
+  "& em": {
+    fontStyle: "normal",
+    background: `linear-gradient(90deg, ${theme.color.chip}, ${theme.color.primary})`,
+    WebkitBackgroundClip: "text",
+    backgroundClip: "text",
+    color: "transparent",
+  },
 }));
 
-const NowDesc = styled.span(({ theme }) => ({
+const LearnChips = styled.div`
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-content: flex-start;
+`;
+
+const LearnChip = styled.span(({ theme }) => ({
+  display: "inline-flex",
+  alignItems: "center",
+  gap: 9,
+  fontSize: 13,
+  fontWeight: 600,
   color: theme.color.textSecondary,
+  border: `1px solid ${theme.color.border}`,
+  borderRadius: 999,
+  padding: "8px 16px",
+  transition: "border-color 0.2s, transform 0.2s",
+
+  "&:hover": {
+    borderColor: `color-mix(in srgb, ${theme.color.chip} 60%, transparent)`,
+    transform: "translateY(-2px)",
+  },
 
   "& b": {
     color: theme.color.text,
-    fontWeight: 600,
+    fontWeight: 700,
   },
 }));
 
-const ExpItem = styled.div(({ theme }) => ({
-  padding: "16px 0",
-  borderBottom: `1px solid ${theme.color.border}`,
+const LearnIcon = styled.img`
+  width: 15px;
+  height: 15px;
+  display: block;
+`;
 
-  "&:last-child": {
-    borderBottom: "none",
+const SkillGrid = styled.div`
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+
+  ${MOBILE} {
+    grid-template-columns: 1fr;
+  }
+`;
+
+const SkillCard = styled.div(({ theme }) => ({
+  border: `1px solid ${theme.color.border}`,
+  borderRadius: 14,
+  padding: "20px 22px",
+  background: `color-mix(in srgb, ${theme.color.surface} 45%, transparent)`,
+  transition: "border-color 0.2s",
+
+  "&:hover": {
+    borderColor: `color-mix(in srgb, ${theme.color.chip} 35%, transparent)`,
   },
 }));
 
-const ExpPeriod = styled.div(({ theme }) => ({
+const SkillCat = styled.div(({ theme }) => ({
   fontSize: 12,
+  fontWeight: 800,
   color: theme.color.chip,
-  fontWeight: 600,
-  letterSpacing: "0.05em",
-  marginBottom: 4,
+  letterSpacing: "0.1em",
+  marginBottom: 14,
 }));
 
-const ExpRole = styled.div(({ theme }) => ({
-  fontSize: 15,
+const IconRow = styled.div`
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+`;
+
+const IconCell = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 56px;
+`;
+
+const IconImg = styled.img`
+  width: 26px;
+  height: 26px;
+`;
+
+const IconLabel = styled.span(({ theme }) => ({
+  fontSize: 10,
+  color: theme.color.textSecondary,
+  textAlign: "center",
+}));
+
+const SkillDescWrap = styled.div`
+  margin-top: 14px;
+  padding: 0 4px;
+`;
+
+const SkillDescTitle = styled.div(({ theme }) => ({
+  fontSize: 13,
   fontWeight: 700,
   color: theme.color.text,
 }));
 
-const ExpCo = styled.div(({ theme }) => ({
-  fontSize: 13,
+const SkillDescText = styled.div(({ theme }) => ({
+  fontSize: 12,
   color: theme.color.textSecondary,
-  marginTop: 2,
+  marginTop: 3,
+  lineHeight: 1.6,
 }));
 
-const works = [
-  { name: "Mobile Commerce App", stack: "React Native" },
-  { name: "Admin Dashboard", stack: "Next.js" },
-  { name: "Real-time Chat", stack: "Firebase" },
-  { name: "Design System", stack: "TypeScript" },
+const learningItems = [
+  { name: "WebGL", desc: "shader", icon: webgl },
+  { name: "Three.js", desc: "인터랙션", icon: threejs },
+  { name: "Rust", desc: "wasm 입문", icon: rust },
 ];
 
-const nowItems = [
+const skills = [
   {
-    tag: "Working",
-    desc: (
-      <>
-        핀테크 대시보드 — <b>데이터 시각화 모듈</b> 개발 중
-      </>
-    ),
+    cat: "MOBILE",
+    title: "앱 출시 · 운영",
+    desc: "React Native로 커머스·채팅 앱을 만들고 스토어 운영까지",
+    icons: [
+      { icon: reactNative, label: "RN" },
+      { icon: android, label: "Android" },
+      { icon: ios, label: "iOS" },
+    ],
   },
   {
-    tag: "Learning",
-    desc: (
-      <>
-        WebGL / Three.js — <b>인터랙티브 경험</b>을 위한 shader 공부
-      </>
-    ),
+    cat: "FRONTEND",
+    title: "SPA · SSR 웹",
+    desc: "React/Next.js 기반 대시보드·어드민·서비스 화면",
+    icons: [
+      { icon: react, label: "React" },
+      { icon: nextjs, label: "Next.js", invertOnLight: true },
+      { icon: typescript, label: "TS" },
+    ],
   },
   {
-    tag: "Open",
-    desc: (
-      <>
-        프리랜스 · 협업 문의 <b>항상 환영</b>
-      </>
-    ),
-  },
-];
-
-const experiences = [
-  {
-    period: "2023 — 현재",
-    role: "Frontend Developer",
-    co: "OO Company · 사내 웹/모바일 서비스",
-  },
-  {
-    period: "2021 — 2023",
-    role: "Frontend Developer",
-    co: "XX Studio · 클라이언트 프로젝트 다수",
-  },
-  {
-    period: "2019 — 2021",
-    role: "Web Developer",
-    co: "프리랜서 · 쇼핑몰/랜딩 제작",
+    cat: "BACKEND",
+    title: "API · 결제 연동",
+    desc: "Node/Firebase 기반 API와 PG 결제 플로우",
+    icons: [
+      { icon: nodejs, label: "Node" },
+      { icon: stripe, label: "PG" },
+      { icon: walletconnect, label: "Wallet" },
+    ],
   },
 ];
 
 function HomeEditorial() {
+  const theme = useTheme();
+  const isLight = theme.color.background === "#FFFFFF";
+
   return (
     <Wrap>
       <Hero>
@@ -319,65 +394,84 @@ function HomeEditorial() {
 
       <Rule />
 
-      <Columns>
-        <div>
-          <SectionNum>01</SectionNum>
+      <BioSection>
+        <BioGlow />
+        <BioText>
+          작은 불편까지 코드로 풀어내는 <em>풀스택 개발자</em>입니다.
+          커머스·핀테크 도메인에서 모바일과 웹을 오가며,{" "}
+          <em>오래 쓰이는 화면</em>을 만들어왔습니다.
+        </BioText>
+      </BioSection>
 
-          <SectionTitle>About</SectionTitle>
+      <ExperienceFlow style={{ paddingTop: 0 }} />
 
-          <AboutText>
-            사용자가 느끼는 작은 불편까지 코드로 풀어내는 걸 좋아합니다. 단단한
-            구조와 섬세한 인터랙션으로 오래 쓰이는 화면을 만듭니다.
-          </AboutText>
-        </div>
-        <div>
-          <SectionNum>02</SectionNum>
-          <SectionTitle>Selected Work</SectionTitle>
-          <WorkList>
-            {works.map((work) => (
-              <WorkItem key={work.name}>
-                <span>{work.name}</span>
-                <span>{work.stack}</span>
-              </WorkItem>
-            ))}
-          </WorkList>
-        </div>
-      </Columns>
+      <Rule style={{ margin: 0 }} />
+
+      <Section>
+        <SectionHead>
+          <SectionTitle>Core Skills</SectionTitle>
+          <ViewAll to="/about">View all →</ViewAll>
+        </SectionHead>
+        <SkillGrid>
+          {skills.map((skill) => (
+            <div key={skill.cat}>
+              <SkillCard>
+                <SkillCat>{skill.cat}</SkillCat>
+                <IconRow>
+                  {skill.icons.map((s) => (
+                    <IconCell key={s.label}>
+                      <IconImg
+                        src={s.icon}
+                        alt={s.label}
+                        style={
+                          s.invertOnLight && isLight
+                            ? { filter: "invert(1)" }
+                            : undefined
+                        }
+                      />
+                      <IconLabel>{s.label}</IconLabel>
+                    </IconCell>
+                  ))}
+                </IconRow>
+              </SkillCard>
+              <SkillDescWrap>
+                <SkillDescTitle>{skill.title}</SkillDescTitle>
+                <SkillDescText>{skill.desc}</SkillDescText>
+              </SkillDescWrap>
+            </div>
+          ))}
+        </SkillGrid>
+      </Section>
+
+      <Rule style={{ margin: 0 }} />
+
+      <Section>
+        <SectionTitle>Learning Now</SectionTitle>
+        <LearnChips>
+          {learningItems.map((item) => (
+            <LearnChip key={item.name}>
+              <LearnIcon
+                src={item.icon}
+                alt=""
+                style={isLight ? undefined : { filter: "invert(1)" }}
+              />
+              <b>{item.name}</b> · {item.desc}
+            </LearnChip>
+          ))}
+        </LearnChips>
+      </Section>
+
+      <Rule style={{ margin: 0 }} />
+
+      <HowIWork />
 
       <Rule />
 
-      <Columns>
-        <div>
-          <SectionNum>03</SectionNum>
-          <SectionTitle>Now</SectionTitle>
-          <div style={{ marginTop: 8 }}>
-            {nowItems.map((item) => (
-              <NowItem key={item.tag}>
-                <NowTag>{item.tag}</NowTag>
-                <NowDesc>{item.desc}</NowDesc>
-              </NowItem>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <SectionNum>04</SectionNum>
-          <SectionTitle>Experience</SectionTitle>
-          <div style={{ marginTop: 8 }}>
-            {experiences.map((exp) => (
-              <ExpItem key={exp.period}>
-                <ExpPeriod>{exp.period}</ExpPeriod>
-                <ExpRole>{exp.role}</ExpRole>
-                <ExpCo>{exp.co}</ExpCo>
-              </ExpItem>
-            ))}
-          </div>
-        </div>
-      </Columns>
+      <FeaturedProjects />
 
       <Rule />
 
-      <SelectedProjects />
+      <ContactCta />
     </Wrap>
   );
 }

@@ -8,6 +8,9 @@ import nextjs from "./nextjs.svg";
 import walletconnect from "./walletconnect.svg";
 import stripe from "./stripe.svg";
 import nodejs from "./nodejs.svg";
+import rust from "./rust.svg";
+import threejs from "./threejs.svg";
+import webgl from "./webgl.svg";
 
 export {
   react,
@@ -20,4 +23,7 @@ export {
   walletconnect,
   stripe,
   nodejs,
+  rust,
+  threejs,
+  webgl,
 };

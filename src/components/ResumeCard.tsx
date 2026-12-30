@@ -1,5 +1,6 @@
 import styled from "@emotion/styled";
 import { memo, useEffect, useRef, type MouseEvent } from "react";
+import { useNavigate } from "react-router-dom";
 
 const MOBILE = "@media (max-width: 640px)";
 
@@ -85,7 +86,7 @@ const Role = styled.div(({ theme }) => ({
   marginTop: 8,
 }));
 
-const OpenBadge = styled.span(({ theme }) => ({
+const OpenBadge = styled.a(({ theme }) => ({
   fontSize: 11,
   fontWeight: 700,
   letterSpacing: "0.06em",
@@ -95,6 +96,7 @@ const OpenBadge = styled.span(({ theme }) => ({
   border: `1px solid color-mix(in srgb, ${theme.color.chip} 40%, transparent)`,
   background: `color-mix(in srgb, ${theme.color.chip} 8%, transparent)`,
   whiteSpace: "nowrap",
+  cursor: "pointer",
 }));
 
 const Body = styled.div(({ theme }) => ({
@@ -132,7 +134,7 @@ const Cell = styled.div(({ theme }) => ({
   },
 
   "& .t": {
-    fontSize: 12,
+    fontSize: 14,
     color: theme.color.textSecondary,
     marginTop: 4,
   },
@@ -161,11 +163,13 @@ const Foot = styled.div(({ theme }) => ({
 
 const stats = [
   { n: "24", suffix: "+", t: "완수 프로젝트" },
-  { n: "3", suffix: "개", t: "서비스 운영" },
+  { n: "3", suffix: "+", t: "현재 서비스 중" },
   { n: "5", suffix: "년+", t: "개발 경력" },
 ];
 
 function ResumeCard() {
+  const navigate = useNavigate();
+
   const cardRef = useRef<HTMLDivElement>(null);
   const rafRef = useRef(0);
   const target = useRef({ x: 0, y: 0 });
@@ -229,15 +233,24 @@ function ResumeCard() {
         <Head>
           <div>
             <Num>ABOUT</Num>
-
             <Name>
               JIWOONG CHOI
               <br />
               <span className="thin">최지웅</span>
             </Name>
-            <Role>Mobile / Frontend Developer — 5년차</Role>
+
+            <Role>Full-Stack Developer</Role>
           </div>
-          <OpenBadge>● Let’s work together</OpenBadge>
+
+          <OpenBadge
+            href="/about"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate("/about");
+            }}
+          >
+            ● LET’S WORK TOGETHER
+          </OpenBadge>
         </Head>
 
         <Body>
@@ -247,13 +260,23 @@ function ResumeCard() {
                 <em>{s.n}</em>
                 {s.suffix}
               </div>
+
               <div className="t">{s.t}</div>
             </Cell>
           ))}
         </Body>
 
         <Foot>
-          <span>React Native · TypeScript · Web3 · PG결제</span>
+          <a
+            href="/about"
+            style={{ cursor: "pointer" }}
+            onClick={(e) => {
+              e.preventDefault();
+              navigate("/about");
+            }}
+          >
+            <Num>자세히 보기 →</Num>
+          </a>
         </Foot>
       </Card>
     </Container>
